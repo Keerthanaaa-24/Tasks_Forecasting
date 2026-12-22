@@ -1,0 +1,451 @@
+date,vehicle_count,road_capacity,time_period,weather,congestion_index
+2025-09-27,4556,5411,Morning Peak,Clear,60.0
+2025-09-28,5887,5225,Midday,Cloudy,60.7
+2025-09-29,3087,4209,Midday,Clear,42.5
+2025-09-30,2760,3109,Evening Peak,Clear,61.8
+2025-10-01,1691,4436,Morning Peak,Clear,20.2
+2025-10-02,1611,3187,Night,Cloudy,24.4
+2025-10-03,5332,4642,Midday,Clear,55.9
+2025-10-04,4424,6106,Morning Peak,Clear,49.0
+2025-10-05,1172,3282,Morning Peak,Clear,25.1
+2025-10-06,1479,2971,Morning Peak,Cloudy,38.3
+2025-10-07,4122,5450,Midday,Storm,62.2
+2025-10-08,2807,2597,Morning Peak,Fog,89.8
+2025-10-09,4537,6433,Night,Clear,27.1
+2025-10-10,6214,5599,Midday,Clear,55.4
+2025-10-11,5057,4113,Morning Peak,Rain,97.1
+2025-10-12,2692,3950,Midday,Clear,30.8
+2025-10-13,4729,4047,Morning Peak,Fog,99.0
+2025-10-14,1857,4086,Morning Peak,Cloudy,29.6
+2025-10-15,4453,5858,Midday,Cloudy,41.6
+2025-10-16,2413,5699,Morning Peak,Clear,24.8
+2025-10-17,1247,3318,Morning Peak,Clear,23.4
+2025-10-18,1250,3219,Night,Cloudy,17.0
+2025-10-19,2009,4662,Evening Peak,Clear,29.3
+2025-10-20,6151,5101,Night,Rain,59.0
+2025-10-21,4847,5408,Morning Peak,Cloudy,65.1
+2025-10-22,4971,3754,Evening Peak,Clear,93.8
+2025-10-23,3943,4429,Midday,Clear,46.0
+2025-10-24,2877,2917,Morning Peak,Cloudy,74.4
+2025-10-25,2228,4322,Evening Peak,Clear,40.0
+2025-10-26,4687,5249,Morning Peak,Cloudy,60.5
+2025-10-27,2708,3717,Midday,Cloudy,38.9
+2025-10-28,4934,3774,Evening Peak,Rain,100.0
+2025-10-29,5697,4349,Evening Peak,Clear,95.3
+2025-10-30,3164,5966,Midday,Clear,24.3
+2025-10-31,4805,4916,Midday,Rain,65.4
+2025-11-01,6154,6176,Morning Peak,Cloudy,68.3
+2025-11-02,2516,2746,Night,Cloudy,40.1
+2025-11-03,2664,5896,Morning Peak,Cloudy,35.6
+2025-11-04,2710,2675,Morning Peak,Rain,77.7
+2025-11-05,4422,3789,Morning Peak,Clear,78.2
+2025-11-06,2885,4206,Night,Clear,22.9
+2025-11-07,2982,3446,Evening Peak,Rain,74.7
+2025-11-08,2862,6457,Midday,Clear,22.5
+2025-11-09,7932,6071,Night,Rain,55.3
+2025-11-10,2086,4784,Morning Peak,Clear,25.4
+2025-11-11,2332,4311,Night,Clear,21.2
+2025-11-12,3530,5547,Morning Peak,Clear,44.5
+2025-11-13,6371,5330,Midday,Rain,74.7
+2025-11-14,4699,4422,Morning Peak,Rain,85.6
+2025-11-15,1902,5808,Night,Clear,9.8
+2025-11-16,1683,3271,Night,Clear,19.1
+2025-11-17,4026,3610,Evening Peak,Clear,88.3
+2025-11-18,1923,2570,Morning Peak,Clear,55.0
+2025-11-19,1035,2976,Morning Peak,Rain,34.9
+2025-11-20,4421,3295,Midday,Clear,68.4
+2025-11-21,2401,4999,Midday,Clear,15.9
+2025-11-22,5099,5922,Morning Peak,Clear,62.3
+2025-11-23,2834,4860,Evening Peak,Cloudy,47.5
+2025-11-24,4716,4281,Evening Peak,Cloudy,80.5
+2025-11-25,4093,3580,Night,Cloudy,39.5
+2025-11-26,2153,2905,Midday,Cloudy,38.0
+2025-11-27,4925,4838,Midday,Fog,68.6
+2025-11-28,3932,3063,Midday,Clear,66.7
+2025-11-29,6701,5661,Morning Peak,Rain,95.2
+2025-11-30,3142,4135,Evening Peak,Cloudy,57.9
+2025-12-01,3073,3900,Evening Peak,Clear,59.8
+2025-12-02,3284,2606,Morning Peak,Rain,99.4
+2025-12-03,1236,3469,Midday,Cloudy,24.3
+2025-12-04,879,2553,Night,Cloudy,8.7
+2025-12-05,2906,5400,Midday,Clear,24.1
+2025-12-06,5339,4459,Midday,Clear,61.3
+2025-12-07,2722,5643,Evening Peak,Storm,58.1
+2025-12-08,2963,4760,Evening Peak,Clear,50.8
+2025-12-09,6234,6317,Morning Peak,Clear,67.0
+2025-12-10,2904,5635,Evening Peak,Clear,35.1
+2025-12-11,1982,3090,Night,Cloudy,19.8
+2025-12-12,2417,2966,Morning Peak,Rain,70.5
+2025-12-13,3403,6057,Morning Peak,Cloudy,39.7
+2025-12-14,4906,3576,Evening Peak,Storm,100.0
+2025-12-15,2742,5560,Evening Peak,Clear,33.1
+2025-12-16,6122,5014,Midday,Clear,70.5
+2025-12-17,4343,5307,Midday,Clear,45.1
+2025-12-18,1630,3567,Evening Peak,Clear,29.6
+2025-12-19,1672,3752,Midday,Rain,36.0
+2025-12-20,4013,4719,Morning Peak,Clear,60.7
+2025-12-21,1798,2588,Morning Peak,Clear,46.8
+2025-12-22,2130,3746,Midday,Storm,52.4
+2025-12-23,6054,4530,Night,Cloudy,53.7
+2025-12-24,2691,3317,Evening Peak,Clear,60.3
+2025-12-25,4752,3643,Midday,Cloudy,71.0
+2025-12-26,3177,6434,Night,Cloudy,17.0
+2025-12-27,1882,3659,Midday,Rain,38.6
+2025-12-28,5814,6109,Midday,Cloudy,53.2
+2025-12-29,3762,6208,Morning Peak,Clear,35.5
+2025-12-30,2681,5195,Evening Peak,Clear,37.7
+2025-12-31,1308,3111,Evening Peak,Clear,29.9
+2026-01-01,1332,3322,Evening Peak,Cloudy,27.7
+2026-01-02,6974,6236,Midday,Cloudy,60.3
+2026-01-03,1551,2505,Midday,Rain,43.3
+2026-01-04,6127,4515,Morning Peak,Cloudy,100.0
+2026-01-05,2511,4885,Night,Clear,19.2
+2026-01-06,4072,5853,Morning Peak,Clear,50.9
+2026-01-07,4362,6080,Evening Peak,Clear,51.2
+2026-01-08,3089,3634,Evening Peak,Clear,55.1
+2026-01-09,5605,4510,Morning Peak,Cloudy,90.2
+2026-01-10,6066,5035,Midday,Fog,74.8
+2026-01-11,2102,6360,Morning Peak,Clear,21.5
+2026-01-12,3563,4726,Evening Peak,Cloudy,53.9
+2026-01-13,3577,2987,Night,Clear,43.3
+2026-01-14,1984,6196,Midday,Cloudy,23.1
+2026-01-15,4029,4549,Night,Clear,34.8
+2026-01-16,1914,3217,Morning Peak,Cloudy,48.8
+2026-01-17,2470,3261,Midday,Clear,45.1
+2026-01-18,2540,3318,Night,Clear,21.0
+2026-01-19,3959,5385,Night,Cloudy,25.6
+2026-01-20,7966,6295,Midday,Clear,60.3
+2026-01-21,3790,4265,Evening Peak,Clear,65.9
+2026-01-22,3695,2891,Night,Clear,43.7
+2026-01-23,6600,6053,Evening Peak,Fog,90.9
+2026-01-24,3487,5038,Evening Peak,Clear,49.1
+2026-01-25,4033,4783,Morning Peak,Cloudy,61.9
+2026-01-26,2011,2742,Morning Peak,Rain,57.4
+2026-01-27,7647,6382,Evening Peak,Cloudy,85.1
+2026-01-28,1456,2807,Midday,Clear,27.1
+2026-01-29,6486,4941,Morning Peak,Cloudy,96.7
+2026-01-30,4572,4888,Morning Peak,Clear,63.9
+2026-01-31,4411,4555,Midday,Cloudy,51.0
+2026-02-01,4083,4705,Midday,Clear,38.4
+2026-02-02,3714,4091,Midday,Rain,62.4
+2026-02-03,4925,4792,Midday,Rain,63.3
+2026-02-04,4012,3955,Morning Peak,Clear,65.8
+2026-02-05,2404,4394,Night,Clear,14.2
+2026-02-06,4886,5212,Evening Peak,Clear,62.8
+2026-02-07,3806,5469,Morning Peak,Cloudy,47.6
+2026-02-08,3098,3113,Midday,Clear,51.2
+2026-02-09,5826,6468,Midday,Cloudy,46.2
+2026-02-10,1473,2886,Evening Peak,Cloudy,40.3
+2026-02-11,3959,3603,Evening Peak,Fog,92.2
+2026-02-12,3127,3887,Evening Peak,Clear,65.0
+2026-02-13,3431,3793,Evening Peak,Clear,59.6
+2026-02-14,4036,3907,Morning Peak,Clear,71.2
+2026-02-15,3838,3792,Midday,Cloudy,56.4
+2026-02-16,4727,4244,Morning Peak,Clear,72.9
+2026-02-17,2994,5553,Midday,Clear,28.4
+2026-02-18,2539,5809,Midday,Clear,25.3
+2026-02-19,4006,3892,Evening Peak,Rain,86.3
+2026-02-20,2014,3533,Morning Peak,Fog,57.4
+2026-02-21,2298,5206,Evening Peak,Clear,24.8
+2026-02-22,1257,2738,Midday,Clear,21.3
+2026-02-23,2791,4283,Midday,Clear,38.7
+2026-02-24,4635,3380,Evening Peak,Clear,100.0
+2026-02-25,2400,4931,Morning Peak,Fog,49.0
+2026-02-26,1790,2813,Midday,Clear,37.2
+2026-02-27,7537,5816,Midday,Cloudy,64.5
+2026-02-28,4800,3579,Evening Peak,Storm,100.0
+2026-03-01,2563,4556,Morning Peak,Cloudy,44.9
+2026-03-02,6001,4788,Night,Clear,43.0
+2026-03-03,2056,4400,Night,Cloudy,28.2
+2026-03-04,4837,4291,Evening Peak,Clear,81.7
+2026-03-05,1191,3567,Morning Peak,Clear,15.8
+2026-03-06,4198,5590,Evening Peak,Fog,69.2
+2026-03-07,2656,4563,Morning Peak,Clear,37.5
+2026-03-08,3586,3363,Night,Clear,42.1
+2026-03-09,1196,3549,Midday,Clear,19.3
+2026-03-10,3458,4254,Morning Peak,Clear,53.7
+2026-03-11,6218,5874,Midday,Cloudy,63.1
+2026-03-12,2345,6345,Evening Peak,Rain,41.6
+2026-03-13,5155,4055,Night,Cloudy,46.1
+2026-03-14,2868,4080,Midday,Clear,36.2
+2026-03-15,1493,3016,Midday,Clear,27.5
+2026-03-16,2617,4682,Evening Peak,Clear,39.0
+2026-03-17,2349,3459,Evening Peak,Cloudy,50.8
+2026-03-18,3064,5778,Evening Peak,Rain,50.3
+2026-03-19,3994,4638,Midday,Cloudy,44.5
+2026-03-20,3356,3387,Evening Peak,Rain,76.1
+2026-03-21,4805,6165,Evening Peak,Rain,68.8
+2026-03-22,4451,5761,Morning Peak,Clear,46.5
+2026-03-23,4252,3702,Midday,Cloudy,59.8
+2026-03-24,1904,2980,Morning Peak,Rain,50.1
+2026-03-25,3486,3557,Midday,Fog,59.9
+2026-03-26,5074,4006,Evening Peak,Clear,92.5
+2026-03-27,2289,4126,Morning Peak,Cloudy,40.3
+2026-03-28,5656,5789,Evening Peak,Clear,69.4
+2026-03-29,8441,6371,Morning Peak,Rain,98.5
+2026-03-30,4839,5489,Night,Storm,49.6
+2026-03-31,7970,5880,Evening Peak,Storm,100.0
+2026-04-01,1946,3000,Midday,Clear,33.7
+2026-04-02,2844,3098,Evening Peak,Clear,68.7
+2026-04-03,3984,6132,Morning Peak,Rain,59.6
+2026-04-04,1605,4955,Evening Peak,Cloudy,25.5
+2026-04-05,4740,3442,Evening Peak,Storm,100.0
+2026-04-06,3255,5667,Morning Peak,Clear,36.9
+2026-04-07,4323,3199,Night,Rain,60.3
+2026-04-08,5640,5572,Morning Peak,Cloudy,69.8
+2026-04-09,7710,6032,Evening Peak,Clear,88.6
+2026-04-10,5993,4455,Morning Peak,Clear,92.3
+2026-04-11,4725,5125,Evening Peak,Cloudy,77.1
+2026-04-12,7487,5427,Morning Peak,Clear,92.9
+2026-04-13,6824,6021,Morning Peak,Rain,89.6
+2026-04-14,4231,4834,Midday,Cloudy,44.5
+2026-04-15,3725,3673,Night,Clear,40.4
+2026-04-16,1738,3305,Morning Peak,Clear,38.8
+2026-04-17,1301,3922,Evening Peak,Fog,40.4
+2026-04-18,1613,2724,Midday,Rain,47.3
+2026-04-19,4135,5294,Evening Peak,Rain,66.8
+2026-04-20,2234,3977,Morning Peak,Rain,49.5
+2026-04-21,4624,5346,Evening Peak,Cloudy,70.7
+2026-04-22,2795,2747,Night,Fog,52.6
+2026-04-23,3844,3787,Midday,Cloudy,48.9
+2026-04-24,5171,4080,Midday,Cloudy,70.6
+2026-04-25,3831,2850,Night,Clear,46.5
+2026-04-26,7351,5815,Midday,Clear,68.9
+2026-04-27,4779,4890,Midday,Rain,64.3
+2026-04-28,3162,5877,Midday,Clear,22.5
+2026-04-29,7534,5707,Evening Peak,Rain,100.0
+2026-04-30,1332,2636,Night,Fog,32.8
+2026-05-01,2864,5961,Evening Peak,Clear,35.7
+2026-05-02,1824,2778,Evening Peak,Clear,49.1
+2026-05-03,5553,5984,Midday,Cloudy,56.2
+2026-05-04,5398,5179,Morning Peak,Clear,72.7
+2026-05-05,1930,5777,Morning Peak,Rain,34.9
+2026-05-06,5150,4499,Morning Peak,Cloudy,85.0
+2026-05-07,1587,3140,Morning Peak,Cloudy,44.8
+2026-05-08,1964,3097,Evening Peak,Cloudy,51.5
+2026-05-09,1967,2974,Morning Peak,Cloudy,48.9
+2026-05-10,3847,5722,Morning Peak,Clear,47.4
+2026-05-11,5218,4634,Midday,Clear,59.6
+2026-05-12,1223,3365,Morning Peak,Clear,24.9
+2026-05-13,1584,2999,Morning Peak,Storm,63.1
+2026-05-14,966,2812,Morning Peak,Clear,21.1
+2026-05-15,4044,3532,Morning Peak,Clear,82.1
+2026-05-16,7492,5498,Midday,Clear,70.7
+2026-05-17,6185,6069,Evening Peak,Clear,68.6
+2026-05-18,4663,4932,Evening Peak,Clear,67.4
+2026-05-19,8313,6482,Evening Peak,Rain,100.0
+2026-05-20,2406,4077,Evening Peak,Clear,44.3
+2026-05-21,1495,3830,Night,Cloudy,17.3
+2026-05-22,4535,5270,Midday,Clear,41.6
+2026-05-23,1811,3038,Evening Peak,Clear,47.6
+2026-05-24,4905,6145,Midday,Clear,45.2
+2026-05-25,4517,5620,Midday,Rain,59.0
+2026-05-26,1734,2636,Midday,Fog,49.1
+2026-05-27,2714,3248,Morning Peak,Clear,57.1
+2026-05-28,3622,5010,Evening Peak,Fog,68.2
+2026-05-29,2399,5454,Morning Peak,Clear,28.3
+2026-05-30,4177,3372,Evening Peak,Cloudy,92.5
+2026-05-31,5835,5487,Night,Cloudy,40.7
+2026-06-01,1599,4396,Midday,Clear,14.3
+2026-06-02,2302,5200,Morning Peak,Clear,30.7
+2026-06-03,1772,4195,Midday,Clear,20.6
+2026-06-04,1664,4316,Midday,Cloudy,22.3
+2026-06-05,1553,4059,Night,Clear,14.9
+2026-06-06,1521,3127,Evening Peak,Storm,59.1
+2026-06-07,3974,3261,Evening Peak,Clear,84.9
+2026-06-08,3797,3170,Midday,Storm,81.4
+2026-06-09,6567,5710,Evening Peak,Clear,80.3
+2026-06-10,4074,4193,Evening Peak,Cloudy,70.2
+2026-06-11,4367,4018,Morning Peak,Clear,72.5
+2026-06-12,6531,5922,Morning Peak,Clear,74.8
+2026-06-13,7637,6048,Morning Peak,Clear,88.3
+2026-06-14,3766,3435,Midday,Cloudy,61.3
+2026-06-15,4312,3918,Night,Clear,36.2
+2026-06-16,4860,4146,Evening Peak,Cloudy,91.4
+2026-06-17,5329,5858,Midday,Fog,64.5
+2026-06-18,2831,5186,Night,Clear,16.7
+2026-06-19,1916,4677,Morning Peak,Clear,32.0
+2026-06-20,2629,3440,Morning Peak,Clear,53.4
+2026-06-21,1686,4042,Night,Clear,14.5
+2026-06-22,1306,2615,Night,Clear,19.1
+2026-06-23,1835,5316,Evening Peak,Rain,36.7
+2026-06-24,3941,6175,Morning Peak,Clear,45.4
+2026-06-25,7612,5646,Night,Clear,49.1
+2026-06-26,2697,3737,Evening Peak,Cloudy,53.8
+2026-06-27,2549,4430,Evening Peak,Clear,34.9
+2026-06-28,4733,6330,Morning Peak,Cloudy,55.9
+2026-06-29,2686,4201,Midday,Fog,46.2
+2026-06-30,6057,5856,Evening Peak,Clear,76.9
+2026-07-01,4773,4809,Night,Cloudy,40.2
+2026-07-02,1569,4495,Evening Peak,Rain,36.0
+2026-07-03,4172,4840,Midday,Cloudy,51.3
+2026-07-04,1216,3394,Evening Peak,Rain,38.4
+2026-07-05,4361,4201,Midday,Rain,66.7
+2026-07-06,4877,3717,Midday,Cloudy,71.0
+2026-07-07,7089,5530,Morning Peak,Cloudy,96.1
+2026-07-08,2663,4949,Morning Peak,Cloudy,37.5
+2026-07-09,4537,4098,Evening Peak,Cloudy,81.6
+2026-07-10,6720,5790,Morning Peak,Cloudy,78.5
+2026-07-11,5329,4311,Morning Peak,Clear,86.9
+2026-07-12,3757,6313,Night,Rain,31.5
+2026-07-13,3926,4921,Evening Peak,Clear,55.9
+2026-07-14,3352,6042,Morning Peak,Clear,36.3
+2026-07-15,2229,6447,Midday,Clear,18.2
+2026-07-16,3878,3807,Evening Peak,Clear,69.3
+2026-07-17,2753,3542,Midday,Cloudy,36.4
+2026-07-18,3406,5842,Midday,Clear,31.9
+2026-07-19,4174,3427,Midday,Cloudy,59.8
+2026-07-20,4657,5508,Morning Peak,Cloudy,63.6
+2026-07-21,4407,3207,Evening Peak,Clear,100.0
+2026-07-22,6941,5979,Morning Peak,Clear,78.9
+2026-07-23,6526,5257,Midday,Cloudy,72.0
+2026-07-24,5225,4584,Morning Peak,Rain,89.9
+2026-07-25,1857,4296,Morning Peak,Clear,34.7
+2026-07-26,1964,5049,Morning Peak,Clear,25.2
+2026-07-27,5230,4054,Night,Clear,38.8
+2026-07-28,1908,4091,Morning Peak,Clear,31.7
+2026-07-29,2436,3316,Morning Peak,Clear,55.7
+2026-07-30,3026,3131,Morning Peak,Fog,81.9
+2026-07-31,3303,6064,Evening Peak,Clear,37.5
+2026-08-01,3071,5496,Midday,Clear,30.2
+2026-08-02,3478,4272,Night,Rain,44.4
+2026-08-03,4093,5826,Evening Peak,Cloudy,53.3
+2026-08-04,5113,4930,Midday,Clear,62.5
+2026-08-05,1956,4896,Evening Peak,Cloudy,30.1
+2026-08-06,2472,2950,Morning Peak,Fog,74.6
+2026-08-07,2348,4653,Night,Clear,20.6
+2026-08-08,2823,2931,Night,Clear,32.4
+2026-08-09,2320,5235,Morning Peak,Rain,41.0
+2026-08-10,1466,2769,Evening Peak,Rain,53.3
+2026-08-11,5340,4556,Morning Peak,Fog,94.7
+2026-08-12,2259,3969,Evening Peak,Clear,42.0
+2026-08-13,3329,3023,Evening Peak,Fog,88.0
+2026-08-14,2676,4391,Night,Clear,24.0
+2026-08-15,1879,3302,Midday,Cloudy,33.6
+2026-08-16,2216,3478,Evening Peak,Storm,65.6
+2026-08-17,7597,6059,Evening Peak,Clear,91.3
+2026-08-18,2888,3898,Morning Peak,Clear,49.4
+2026-08-19,2380,4115,Evening Peak,Cloudy,42.7
+2026-08-20,2244,2525,Evening Peak,Rain,75.1
+2026-08-21,2698,3702,Evening Peak,Clear,50.9
+2026-08-22,4519,3904,Night,Rain,60.6
+2026-08-23,7364,5376,Morning Peak,Clear,96.7
+2026-08-24,2613,2976,Morning Peak,Clear,57.0
+2026-08-25,4968,6219,Morning Peak,Clear,61.2
+2026-08-26,2060,3013,Morning Peak,Storm,65.4
+2026-08-27,6909,5111,Midday,Clear,70.7
+2026-08-28,2096,2518,Night,Cloudy,35.8
+2026-08-29,2939,5778,Midday,Clear,20.2
+2026-08-30,7121,5285,Evening Peak,Storm,100.0
+2026-08-31,7830,5850,Midday,Rain,80.0
+2026-09-01,4867,6225,Midday,Clear,41.5
+2026-09-02,4021,5835,Evening Peak,Clear,50.7
+2026-09-03,5192,4986,Evening Peak,Clear,74.6
+2026-09-04,7016,5853,Midday,Clear,62.2
+2026-09-05,2447,2884,Night,Rain,45.9
+2026-09-06,3407,5080,Midday,Cloudy,39.0
+2026-09-07,4130,6458,Morning Peak,Clear,43.9
+2026-09-08,2670,4008,Midday,Cloudy,38.2
+2026-09-09,2850,6402,Evening Peak,Clear,37.9
+2026-09-10,5184,4526,Midday,Clear,60.3
+2026-09-11,1885,4372,Evening Peak,Clear,29.4
+2026-09-12,2746,3700,Midday,Clear,32.6
+2026-09-13,3532,2931,Midday,Cloudy,61.3
+2026-09-14,4494,6005,Evening Peak,Clear,52.3
+2026-09-15,3404,5382,Midday,Cloudy,35.7
+2026-09-16,5433,4100,Midday,Clear,67.4
+2026-09-17,2881,6345,Morning Peak,Cloudy,35.2
+2026-09-18,4069,3235,Midday,Clear,63.8
+2026-09-19,2166,5614,Midday,Clear,17.2
+2026-09-20,3267,4308,Morning Peak,Clear,53.9
+2026-09-21,4944,4996,Evening Peak,Clear,75.6
+2026-09-22,1886,2648,Morning Peak,Clear,45.2
+2026-09-23,4383,4943,Morning Peak,Clear,61.5
+2026-09-24,2797,5216,Evening Peak,Rain,44.5
+2026-09-25,5918,6411,Morning Peak,Clear,58.5
+2026-09-26,1797,3884,Evening Peak,Rain,43.4
+2026-09-27,3250,2792,Evening Peak,Cloudy,90.3
+2026-09-28,2578,2746,Midday,Cloudy,49.5
+2026-09-29,2574,3098,Morning Peak,Cloudy,57.3
+2026-09-30,1397,3697,Midday,Clear,19.8
+2026-10-01,4948,5823,Morning Peak,Cloudy,61.3
+2026-10-02,3009,3280,Midday,Rain,57.4
+2026-10-03,1853,3080,Evening Peak,Rain,61.6
+2026-10-04,2727,2627,Evening Peak,Clear,73.8
+2026-10-05,1619,4033,Midday,Cloudy,24.3
+2026-10-06,2659,4913,Night,Clear,18.2
+2026-10-07,3994,3625,Morning Peak,Cloudy,79.8
+2026-10-08,2133,4481,Night,Clear,21.1
+2026-10-09,2015,3473,Evening Peak,Clear,47.1
+2026-10-10,5756,5700,Midday,Cloudy,53.3
+2026-10-11,2843,2602,Morning Peak,Rain,90.3
+2026-10-12,1237,3302,Morning Peak,Clear,27.4
+2026-10-13,2164,4765,Night,Cloudy,22.4
+2026-10-14,4653,5869,Morning Peak,Cloudy,57.0
+2026-10-15,3892,4104,Night,Fog,47.5
+2026-10-16,2225,2778,Midday,Cloudy,47.8
+2026-10-17,4734,4706,Midday,Clear,55.6
+2026-10-18,4016,3581,Evening Peak,Clear,85.7
+2026-10-19,4932,3718,Morning Peak,Cloudy,94.4
+2026-10-20,4276,6189,Midday,Clear,35.7
+2026-10-21,3088,6265,Night,Storm,29.9
+2026-10-22,2121,3535,Morning Peak,Storm,55.9
+2026-10-23,2321,4865,Night,Fog,29.9
+2026-10-24,3441,4663,Night,Clear,23.0
+2026-10-25,7898,6344,Morning Peak,Cloudy,90.8
+2026-10-26,4323,6284,Midday,Cloudy,34.7
+2026-10-27,1863,3900,Morning Peak,Clear,31.1
+2026-10-28,2273,2601,Evening Peak,Clear,61.4
+2026-10-29,3441,2509,Night,Clear,53.2
+2026-10-30,1308,2518,Night,Clear,16.7
+2026-10-31,6438,5625,Night,Fog,56.6
+2026-11-01,6511,5459,Morning Peak,Rain,94.3
+2026-11-02,4330,5809,Evening Peak,Clear,56.5
+2026-11-03,2987,3058,Morning Peak,Cloudy,72.6
+2026-11-04,2128,2734,Night,Clear,27.9
+2026-11-05,1902,3181,Morning Peak,Clear,35.5
+2026-11-06,3859,5001,Morning Peak,Clear,52.1
+2026-11-07,1067,2535,Morning Peak,Cloudy,31.7
+2026-11-08,5501,5144,Morning Peak,Cloudy,77.1
+2026-11-09,7260,6055,Morning Peak,Rain,91.7
+2026-11-10,1990,3082,Morning Peak,Rain,59.8
+2026-11-11,5021,5455,Night,Clear,33.1
+2026-11-12,2666,4710,Evening Peak,Rain,49.8
+2026-11-13,2856,6276,Morning Peak,Clear,29.7
+2026-11-14,3553,3472,Evening Peak,Clear,79.8
+2026-11-15,1575,3407,Midday,Cloudy,29.3
+2026-11-16,2947,2565,Evening Peak,Clear,86.0
+2026-11-17,3235,5320,Midday,Clear,28.4
+2026-11-18,7087,5967,Evening Peak,Clear,83.2
+2026-11-19,1830,2575,Midday,Clear,34.9
+2026-11-20,3175,4466,Morning Peak,Fog,63.2
+2026-11-21,6020,5396,Evening Peak,Clear,79.7
+2026-11-22,4843,5626,Evening Peak,Cloudy,63.3
+2026-11-23,3316,6221,Evening Peak,Fog,51.2
+2026-11-24,6585,5391,Midday,Cloudy,64.2
+2026-11-25,4207,6182,Midday,Clear,34.9
+2026-11-26,2777,6474,Evening Peak,Storm,54.4
+2026-11-27,4726,6210,Morning Peak,Clear,47.2
+2026-11-28,3947,4251,Morning Peak,Clear,64.7
+2026-11-29,3990,4128,Midday,Cloudy,57.9
+2026-11-30,5076,4210,Morning Peak,Clear,81.9
+2026-12-01,5633,6302,Midday,Rain,57.0
+2026-12-02,2021,3627,Morning Peak,Clear,41.1
+2026-12-03,3291,5509,Evening Peak,Cloudy,42.8
+2026-12-04,2134,5000,Evening Peak,Cloudy,33.6
+2026-12-05,3021,2746,Evening Peak,Fog,89.8
+2026-12-06,1921,4444,Evening Peak,Clear,25.1
+2026-12-07,3154,3278,Midday,Clear,49.7
+2026-12-08,5159,5415,Night,Fog,44.2
+2026-12-09,4944,4289,Evening Peak,Cloudy,85.9
+2026-12-10,1567,3926,Midday,Clear,24.4
+2026-12-11,1478,2762,Morning Peak,Clear,42.6
+2026-12-12,3882,3023,Evening Peak,Rain,100.0
+2026-12-13,5148,5556,Evening Peak,Cloudy,72.9
+2026-12-14,4790,5949,Evening Peak,Cloudy,62.2
+2026-12-15,4076,3664,Evening Peak,Rain,90.8
+2026-12-16,7420,5812,Night,Clear,39.7
+2026-12-17,2819,4708,Night,Clear,26.7
+2026-12-18,4980,3904,Evening Peak,Cloudy,91.4
+2026-12-19,1874,4305,Night,Storm,40.1
+2026-12-20,7136,5261,Night,Clear,50.5

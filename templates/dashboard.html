@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Smart City Forecasting{% endblock %}
+{% block topbar_title %}Executive Smart City Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">City Operations Dashboard</h1>
+    <p class="text-secondary small mb-0">Live summary of all 10 ML modules, recent synthetic trends, and saved prediction activity.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('reports_page') }}" class="btn-glass"><i class="fa-solid fa-chart-column"></i> Reports</a>
+    <a href="{{ url_for('history_page') }}" class="btn-gradient"><i class="fa-solid fa-clock-rotate-left"></i> Full History</a>
+  </div>
+</div>
+
+<!-- KPI Row -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4 col-xl-3">
+    <div class="glass-card kpi-card h-100">
+      <div>
+        <div class="kpi-label">Total Modules</div>
+        <div class="kpi-value">{{ module_list|length }}</div>
+        <div class="kpi-sub">All active & loaded</div>
+      </div>
+      <div class="kpi-icon icon-cyan"><i class="fa-solid fa-layer-group"></i></div>
+    </div>
+  </div>
+  <div class="col-md-4 col-xl-3">
+    <div class="glass-card kpi-card h-100">
+      <div>
+        <div class="kpi-label">Total Predictions</div>
+        <div class="kpi-value">{{ counts.total }}</div>
+        <div class="kpi-sub">Stored in SQLite</div>
+      </div>
+      <div class="kpi-icon icon-purple"><i class="fa-solid fa-bolt"></i></div>
+    </div>
+  </div>
+  <div class="col-md-4 col-xl-6">
+    <div class="glass-card kpi-card h-100">
+      <div class="overflow-hidden">
+        <div class="kpi-label">Latest Prediction</div>
+        {% if counts.latest %}
+          <div class="kpi-value text-truncate" style="font-size: 20px;">{{ counts.latest.result_summary }}</div>
+          <div class="kpi-sub">{{ counts.latest.module_name }} • {{ counts.latest.created_at }}</div>
+        {% else %}
+          <div class="kpi-value" style="font-size: 19px;">No predictions yet</div>
+          <div class="kpi-sub">Open any forecasting module to run your first prediction.</div>
+        {% endif %}
+      </div>
+      <div class="kpi-icon icon-emerald"><i class="fa-solid fa-bullseye"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 Overview Sparkline Cards -->
+<div class="row g-3 mb-4">
+  {% set overview_meta = [
+    ('traffic', 'Traffic Volume', 'fa-car-side', 'cyan', '#22d3ee'),
+    ('water', 'Water Demand', 'fa-droplet', 'blue', '#60a5fa'),
+    ('electricity', 'Electricity Demand', 'fa-bolt', 'purple', '#a78bfa'),
+    ('air_quality', 'Air Quality (AQI)', 'fa-wind', 'emerald', '#34d399'),
+    ('rainfall', 'Rainfall Overview', 'fa-cloud-rain', 'cyan', '#38bdf8'),
+    ('waste', 'Waste Generation', 'fa-recycle', 'amber', '#fbbf24')
+  ] %}
+  {% for mid, label, icon, accent, hex in overview_meta %}
+  {% set ov = overviews[mid] %}
+  <div class="col-md-6 col-xl-4">
+    <div class="glass-card h-100">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="d-flex align-items-center gap-2">
+          <div class="kpi-icon icon-{{ accent }}" style="width:36px;height:36px;font-size:15px;"><i class="fa-solid {{ icon }}"></i></div>
+          <div>
+            <div class="fw-semibold text-white small">{{ label }}</div>
+            <div class="text-secondary" style="font-size:11px;">Avg: {{ ov.avg }} {{ ov.unit }}</div>
+          </div>
+        </div>
+        <div class="text-end">
+          <div class="fw-bold text-white">{{ ov.latest }}</div>
+          <div class="text-secondary" style="font-size:11px;">{{ ov.unit }}</div>
+        </div>
+      </div>
+      <div class="chart-wrap-sm">
+        <canvas id="spark_{{ mid }}"></canvas>
+      </div>
+      <div class="mt-2 text-end">
+        <a href="{{ modules_map[mid].route }}" class="small fw-semibold">Forecast <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Recent Prediction History Table -->
+<div class="glass-card">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h5 fw-bold mb-0">Recent Predictions</h2>
+    <a href="{{ url_for('history_page') }}" class="small">View All</a>
+  </div>
+  {% if recent_history %}
+  <div class="table-responsive">
+    <table class="table-dark-glass">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Module</th>
+          <th>Predicted Output</th>
+          <th>Timestamp</th>
+          <th>Export</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent_history %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td><a href="{{ modules_map[r.module_id].route if r.module_id in modules_map else '#' }}" class="text-white fw-semibold">{{ r.module_name }}</a></td>
+          <td><span class="status-badge badge-info">{{ r.result_summary }}</span></td>
+          <td class="text-secondary">{{ r.created_at }}</td>
+          <td>
+            <a href="/api/history/{{ r.id }}/download" class="btn-glass py-1 px-2" style="font-size:12px;">
+              <i class="fa-solid fa-download"></i> CSV
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-4 text-secondary">
+    <i class="fa-solid fa-chart-area fa-2x mb-2 opacity-50"></i>
+    <p class="mb-2">No predictions have been executed yet.</p>
+    <a href="{{ modules_map['traffic'].route }}" class="btn-gradient btn-sm">Run Traffic Forecast</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const overviewsData = {{ overviews_json | safe }};
+  const colors = {
+    traffic: '#22d3ee',
+    water: '#60a5fa',
+    electricity: '#a78bfa',
+    air_quality: '#34d399',
+    rainfall: '#38bdf8',
+    waste: '#fbbf24'
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    Object.keys(colors).forEach((mid) => {
+      const ov = overviewsData[mid];
+      if (ov && ov.labels.length) {
+        renderMiniSparkline(`spark_${mid}`, ov.labels, ov.values, colors[mid]);
+      }
+    });
+  });
+</script>
+{% endblock %}
+

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% block title %}Dataset Management — Smart City Forecasting{% endblock %}
+{% block topbar_title %}Dataset Management & Model Retraining{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Dataset Management</h1>
+    <p class="text-secondary small mb-0">Inspect CSV files, validate columns, upload replacement datasets, and retrain Random Forest models.</p>
+  </div>
+  <button id="retrainAllBtn" class="btn-gradient">
+    <i class="fa-solid fa-arrows-rotate"></i> Retrain All 10 Models
+  </button>
+</div>
+
+<div class="row g-4">
+  <!-- Upload & Retrain Form -->
+  <div class="col-lg-5">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-cloud-arrow-up text-info me-2"></i>Upload & Replace CSV</h2>
+      <form id="uploadForm">
+        <div class="mb-3">
+          <label class="form-label" for="uploadModule">Select Module</label>
+          <select class="form-select" id="uploadModule" name="module_id" required>
+            {% for m in module_list %}
+            <option value="{{ m.id }}">{{ m.number }}. {{ m.name }} ({{ m.dataset_file }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="csvFile">CSV Dataset File</label>
+          <input class="form-control" type="file" id="csvFile" name="file" accept=".csv" required>
+          <div class="form-text mt-2" id="requiredColsHint">
+            Required columns will appear below for the selected module.
+          </div>
+        </div>
+        <div id="uploadStatus" class="alert alert-danger d-none py-2 small"></div>
+        <button type="submit" class="btn-gradient w-100 justify-content-center" id="uploadSubmitBtn">
+          <i class="fa-solid fa-upload"></i> Upload CSV & Retrain Model
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Dataset Overview Table -->
+  <div class="col-lg-7">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-database text-purple me-2"></i>All 10 Module Datasets</h2>
+      <div class="table-responsive">
+        <table class="table-dark-glass">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Rows / Cols</th>
+              <th>Missing</th>
+              <th>Source</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in module_list %}
+            {% set d = ds_info.get(m.id) %}
+            <tr>
+              <td>
+                <div class="fw-semibold text-white">{{ m.short_name }}</div>
+                <div class="text-secondary" style="font-size:11px;">{{ m.dataset_file }}</div>
+              </td>
+              <td>{{ d.row_count if d else 0 }} / {{ d.col_count if d else 0 }}</td>
+              <td>
+                {% if d and d.missing_count > 0 %}
+                  <span class="status-badge badge-warning">{{ d.missing_count }}</span>
+                {% else %}
+                  <span class="status-badge badge-success">0</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if d and d.is_synthetic %}
+                  <span class="status-badge badge-warning" style="font-size:10px;">Synthetic</span>
+                {% else %}
+                  <span class="status-badge badge-info" style="font-size:10px;">Uploaded</span>
+                {% endif %}
+              </td>
+              <td class="text-nowrap">
+                <button class="btn-glass py-1 px-2 preview-btn" data-module="{{ m.id }}" style="font-size:12px;">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <a href="/api/datasets/{{ m.id }}/download" class="btn-glass py-1 px-2" style="font-size:12px;" title="Download CSV">
+                  <i class="fa-solid fa-download"></i>
+                </a>
+                <button class="btn-glass py-1 px-2 retrain-btn" data-module="{{ m.id }}" style="font-size:12px;" title="Retrain Model">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dataset Preview Panel -->
+<div class="glass-card mt-4" id="previewPanel">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <h2 class="h5 fw-bold mb-0" id="previewTitle">Dataset Preview</h2>
+      <div class="small text-secondary" id="previewMeta">Click the eye icon next to any module to inspect rows, missing values, and column validation.</div>
+    </div>
+    <span class="status-badge badge-info d-none" id="previewStatusBadge">Valid</span>
+  </div>
+  <div class="table-responsive" id="previewTableWrap">
+    <p class="text-secondary small mb-0">No dataset selected for preview yet.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const reqColsMap = {
+    {% for m in module_list %}
+    "{{ m.id }}": {{ m.required_columns | tojson }},
+    {% endfor %}
+  };
+
+  function updateReqHint() {
+    const mid = document.getElementById('uploadModule').value;
+    const cols = reqColsMap[mid] || [];
+    document.getElementById('requiredColsHint').innerHTML =
+      `Required columns: <code style="color:#67e8f9;">${cols.join(', ')}</code>`;
+  }
+
+  async function loadPreview(moduleId) {
+    try {
+      const resp = await fetch(`/api/datasets/${moduleId}/preview`);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'Failed to load preview');
+
+      document.getElementById('previewTitle').textContent = `${data.module_name} (${data.filename})`;
+      document.getElementById('previewMeta').textContent =
+        `Rows: ${data.row_count} | Columns: ${data.col_count} | Missing values: ${data.total_missing}`;
+
+      const badge = document.getElementById('previewStatusBadge');
+      badge.classList.remove('d-none', 'badge-success', 'badge-danger');
+      badge.classList.add(data.valid ? 'badge-success' : 'badge-danger');
+      badge.textContent = data.valid ? 'Schema Valid' : 'Schema Error';
+
+      let html = '<table class="table-dark-glass"><thead><tr>';
+      data.columns.forEach(c => { html += `<th>${escapeHtml(c)}</th>`; });
+      html += '</tr></thead><tbody>';
+      data.rows.forEach(row => {
+        html += '<tr>';
+        data.columns.forEach(c => { html += `<td>${escapeHtml(row[c])}</td>`; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('previewTableWrap').innerHTML = html;
+      document.getElementById('previewPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateReqHint();
+    document.getElementById('uploadModule').addEventListener('change', updateReqHint);
+
+    document.querySelectorAll('.preview-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadPreview(btn.dataset.module));
+    });
+
+    document.querySelectorAll('.retrain-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const mid = btn.dataset.module;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-sm"></span>';
+        try {
+          const resp = await fetch(`/api/models/${mid}/train`, { method: 'POST' });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Training failed');
+          showToast(`${data.training.module_name} retrained successfully!`, 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-rotate"></i>';
+        }
+      });
+    });
+
+    document.getElementById('retrainAllBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-sm"></span> Training All 10...';
+      try {
+        const resp = await fetch('/api/models/train-all', { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Batch training failed');
+        showToast('All 10 models retrained and saved with Joblib!', 'success');
+        setTimeout(() => window.location.reload(), 900);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Retrain All 10 Models';
+      }
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const mid = document.getElementById('uploadModule').value;
+      const fileInput = document.getElementById('csvFile');
+      const statusBox = document.getElementById('uploadStatus');
+      const btn = document.getElementById('uploadSubmitBtn');
+      statusBox.classList.add('d-none');
+
+      if (!fileInput.files.length) {
+        statusBox.textContent = 'Please select a CSV file.';
+        statusBox.classList.remove('d-none');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('file', fileInput.files[0]);
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-sm"></span> Validating & Retraining...';
+      try {
+        const resp = await fetch(`/api/datasets/${mid}/upload`, { method: 'POST', body: fd });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Upload failed');
+        showToast(data.message, 'success');
+        setTimeout(() => window.location.reload(), 900);
+      } catch (err) {
+        statusBox.textContent = err.message;
+        statusBox.classList.remove('d-none');
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-upload"></i> Upload CSV & Retrain Model';
+      }
+    });
+
+    loadPreview('traffic');
+  });
+</script>
+{% endblock %}
+

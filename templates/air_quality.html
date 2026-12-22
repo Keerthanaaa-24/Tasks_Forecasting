@@ -1,0 +1,49 @@
+{% extends "_module_base.html" %}
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="previous_aqi">Previous AQI</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="previous_aqi" name="previous_aqi" value="108" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="pm25">PM2.5 (µg/m³)</label>
+    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="62.4" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="pm10">PM10 (µg/m³)</label>
+    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="112.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="temperature">Temperature (°C)</label>
+    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="25.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="humidity">Humidity (%)</label>
+    <input type="number" step="0.1" min="0" max="100" class="form-control" id="humidity" name="humidity" value="58" required>
+  </div>
+</div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  renderLineForecastChart('moduleChart', initialHist.labels, initialHist.values, null, null, moduleUnit, '#34d399');
+  bindForecastForm({
+    moduleId: 'air_quality',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(1);
+      document.getElementById('resultUnit').textContent = res.unit;
+      document.getElementById('resultExtra').innerHTML =
+        `<span class="status-badge badge-${res.badge}">${escapeHtml(res.category)}</span>
+         <span class="small text-secondary">${escapeHtml(res.advice)}</span>`;
+      const c = data.chart;
+      renderLineForecastChart('moduleChart', c.hist_labels, c.hist_values, c.pred_label, c.pred_value, res.unit, '#34d399');
+    }
+  });
+});
+{% endblock %}
+

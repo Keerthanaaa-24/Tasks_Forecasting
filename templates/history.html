@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Prediction History — Smart City Forecasting{% endblock %}
+{% block topbar_title %}Prediction History & Audit Log{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Prediction History</h1>
+    <p class="text-secondary small mb-0">Filter, inspect, download, or manage previously saved forecasts from SQLite.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="/api/history/export{% if selected_module %}?module={{ selected_module }}{% endif %}" class="btn-gradient">
+      <i class="fa-solid fa-file-csv"></i> Export CSV
+    </a>
+  </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="glass-card mb-4">
+  <form method="get" action="{{ url_for('history_page') }}" class="row g-3 align-items-end">
+    <div class="col-md-6 col-lg-4">
+      <label class="form-label" for="moduleFilter">Filter by Module</label>
+      <select class="form-select" id="moduleFilter" name="module">
+        <option value="">All 10 Modules</option>
+        {% for m in module_list %}
+        <option value="{{ m.id }}" {% if selected_module == m.id %}selected{% endif %}>{{ m.number }}. {{ m.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6 col-lg-4 d-flex gap-2">
+      <button type="submit" class="btn-glass"><i class="fa-solid fa-filter"></i> Apply Filter</button>
+      <a href="{{ url_for('history_page') }}" class="btn-glass">Reset</a>
+    </div>
+  </form>
+</div>
+
+<!-- History Table -->
+<div class="glass-card">
+  {% if records %}
+  <div class="table-responsive">
+    <table class="table-dark-glass">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Module</th>
+          <th>Predicted Output</th>
+          <th>Key Inputs</th>
+          <th>Timestamp</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr id="row_{{ r.id }}">
+          <td>#{{ r.id }}</td>
+          <td class="fw-semibold text-white">{{ r.module_name }}</td>
+          <td><span class="status-badge badge-info">{{ r.result_summary }}</span></td>
+          <td class="small text-secondary" style="max-width: 320px;">
+            {% for k, v in r.inputs.items() %}
+              <span class="me-2"><strong>{{ k }}:</strong> {{ v }}</span>
+            {% endfor %}
+          </td>
+          <td class="text-secondary text-nowrap">{{ r.created_at }}</td>
+          <td class="text-nowrap">
+            <a href="/api/history/{{ r.id }}/download" class="btn-glass py-1 px-2" style="font-size:12px;" title="Download CSV">
+              <i class="fa-solid fa-download"></i>
+            </a>
+            <button class="btn-glass py-1 px-2 delete-rec-btn" data-id="{{ r.id }}" style="font-size:12px; color:#fda4af;" title="Delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5 text-secondary">
+    <i class="fa-solid fa-inbox fa-2x mb-2 opacity-50"></i>
+    <p class="mb-2">No prediction records match your filter.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn-gradient btn-sm">Go to Dashboard</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.delete-rec-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        if (!confirm(`Delete prediction record #${id}?`)) return;
+        try {
+          const resp = await fetch(`/api/history/${id}`, { method: 'DELETE' });
+          if (!resp.ok) throw new Error('Delete failed');
+          const row = document.getElementById(`row_${id}`);
+          if (row) row.remove();
+          showToast(`Prediction #${id} deleted.`, 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
+

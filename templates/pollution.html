@@ -1,0 +1,97 @@
+{% extends "_module_base.html" %}
+{% block chart_title %}Historical Pollution Index & 5-Day Projected Trend{% endblock %}
+
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="weather">Weather Condition</label>
+    <select class="form-select" id="weather" name="weather" required>
+      {% for w in weather_options %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="pm25">PM2.5 (µg/m³)</label>
+    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="72.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="pm10">PM10 (µg/m³)</label>
+    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="128.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="vehicle_density">Vehicle Density (0–100)</label>
+    <input type="number" step="0.1" min="0" max="100" class="form-control" id="vehicle_density" name="vehicle_density" value="68.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="industrial_activity">Industrial Activity (0–100)</label>
+    <input type="number" step="0.1" min="0" max="100" class="form-control" id="industrial_activity" name="industrial_activity" value="60.0" required>
+  </div>
+</div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  renderLineForecastChart('moduleChart', initialHist.labels, initialHist.values, null, null, moduleUnit, '#f43f5e');
+  bindForecastForm({
+    moduleId: 'pollution',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(1);
+      document.getElementById('resultUnit').textContent = res.unit;
+      document.getElementById('resultExtra').innerHTML =
+        `<span class="status-badge badge-${res.badge}">${escapeHtml(res.level)} Pollution</span>`;
+
+      const c = data.chart;
+      const canvas = document.getElementById('moduleChart');
+      if (_chartInstances['moduleChart']) _chartInstances['moduleChart'].destroy();
+      const allLabels = [...c.hist_labels, ...c.pred_labels];
+      const histData = [...c.hist_values, ...new Array(c.pred_labels.length).fill(null)];
+      const trendData = [
+        ...new Array(Math.max(0, c.hist_values.length - 1)).fill(null),
+        c.hist_values[c.hist_values.length - 1],
+        ...c.pred_values,
+      ];
+      _chartInstances['moduleChart'] = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: allLabels,
+          datasets: [
+            {
+              label: 'Historical Index',
+              data: histData,
+              borderColor: '#f43f5e',
+              backgroundColor: 'rgba(244, 63, 94, 0.14)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 2,
+            },
+            {
+              label: 'Predicted + 5-Day Trend',
+              data: trendData,
+              borderColor: '#22d3ee',
+              borderDash: [6, 4],
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 4,
+              pointBackgroundColor: '#22d3ee',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 9 } },
+            y: { grid: { color: 'rgba(110, 168, 254, 0.08)' } },
+          },
+        },
+      });
+    }
+  });
+});
+{% endblock %}
+

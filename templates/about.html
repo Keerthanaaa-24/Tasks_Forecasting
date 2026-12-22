@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About Project — Smart City Forecasting{% endblock %}
+{% block topbar_title %}About the Project{% endblock %}
+
+{% block content %}
+{% if error_404 %}
+<div class="disclaimer-box mb-4">
+  <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+  <div><strong>Page not found (404).</strong> The requested URL does not exist. Use the sidebar navigation to open any of the 10 modules or platform pages.</div>
+</div>
+{% endif %}
+
+<div class="glass-card mb-4">
+  <h1 class="h3 fw-bold mb-2">Smart City Prediction & Forecasting System</h1>
+  <p class="text-secondary mb-0" style="max-width: 820px; line-height: 1.7;">
+    An end-to-end Python web application combining <strong>Flask REST APIs</strong>, <strong>Scikit-learn Random Forest</strong>
+    models, <strong>Pandas & NumPy</strong> feature engineering, <strong>Joblib</strong> model persistence, <strong>SQLite</strong>
+    history tracking, and an interactive <strong>Bootstrap 5 + Chart.js</strong> analytics interface — all unified inside a single web application.
+  </p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-layer-group text-cyan me-2"></i>Technology Stack</h2>
+      <ul class="list-unstyled text-secondary small mb-0" style="line-height: 2;">
+        <li><i class="fa-solid fa-check text-success me-2"></i><strong>Backend:</strong> Python, Flask, REST API architecture</li>
+        <li><i class="fa-solid fa-check text-success me-2"></i><strong>ML Engine:</strong> Scikit-learn (RandomForestRegressor, RandomForestClassifier)</li>
+        <li><i class="fa-solid fa-check text-success me-2"></i><strong>Data Pipeline:</strong> Pandas, NumPy, chronological 80/20 splitting</li>
+        <li><i class="fa-solid fa-check text-success me-2"></i><strong>Persistence:</strong> Joblib trained model bundles & SQLite database</li>
+        <li><i class="fa-solid fa-check text-success me-2"></i><strong>Frontend:</strong> HTML5, custom CSS3 glassmorphism, Bootstrap 5, Chart.js</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-shield-halved text-purple me-2"></i>Data Integrity & Safety</h2>
+      <ul class="list-unstyled text-secondary small mb-0" style="line-height: 2;">
+        <li><i class="fa-solid fa-flask text-warning me-2"></i>Default CSVs are <strong>synthetic demonstration datasets</strong>.</li>
+        <li><i class="fa-solid fa-water text-danger me-2"></i>Urban Flood Forecasting is <strong>experimental only</strong> — not an operational warning service.</li>
+        <li><i class="fa-solid fa-chart-simple text-info me-2"></i>All MAE, RMSE, R², Accuracy, Precision, Recall, and F1 scores are measured on held-out test sets.</li>
+        <li><i class="fa-solid fa-upload text-success me-2"></i>Real CSV datasets can be uploaded anytime to replace defaults and retrain models.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="glass-card">
+  <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-sitemap text-info me-2"></i>All 10 Integrated Modules</h2>
+  <div class="row g-2">
+    {% for m in module_list %}
+    <div class="col-md-6">
+      <a href="{{ m.route }}" class="d-flex align-items-center justify-content-between p-2 rounded text-decoration-none" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);">
+        <span class="text-white small"><i class="fa-solid {{ m.icon }} me-2 text-info"></i>{{ m.number }}. {{ m.name }}</span>
+        <span class="nav-badge-diff diff-{{ m.difficulty|lower }}">{{ m.difficulty }}</span>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

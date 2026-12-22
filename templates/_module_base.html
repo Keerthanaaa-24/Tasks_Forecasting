@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}{{ module.name }} — Smart City Forecasting{% endblock %}
+{% block topbar_title %}Module {{ module.number }}: {{ module.name }}{% endblock %}
+
+{% block content %}
+<div class="module-header">
+  <div class="module-title-group">
+    <div class="kpi-icon icon-{{ module.accent }}" style="width:52px;height:52px;font-size:22px;">
+      <i class="fa-solid {{ module.icon }}"></i>
+    </div>
+    <div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h1 class="module-title">{{ module.name }}</h1>
+        <span class="nav-badge-diff diff-{{ module.difficulty|lower }}" style="font-size:10px;padding:4px 10px;">
+          {{ module.difficulty }}
+        </span>
+      </div>
+      <p class="module-subtitle">{{ module.description }}</p>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/api/datasets/{{ module.id }}/download" class="btn-glass" style="font-size:12.5px;">
+      <i class="fa-solid fa-file-csv"></i> Sample CSV
+    </a>
+    <a href="{{ url_for('datasets_page') }}" class="btn-glass" style="font-size:12.5px;">
+      <i class="fa-solid fa-upload"></i> Replace Data
+    </a>
+  </div>
+</div>
+
+{% if module.disclaimer %}
+<div class="disclaimer-box mb-4">
+  <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+  <div><strong>Important Disclaimer:</strong> {{ module.disclaimer }}</div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <!-- Left: Unique Module Input Form -->
+  <div class="col-lg-5">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3"><i class="fa-solid fa-sliders text-info me-2"></i>Forecast Inputs</h2>
+      <form id="predictForm" novalidate>
+        {% block module_form %}{% endblock %}
+        <div id="formError" class="alert alert-danger d-none py-2 mt-3 mb-0 small"></div>
+        <button type="submit" class="btn-gradient w-100 justify-content-center mt-3">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Predict {% block predict_label %}{{ module.short_name }}{% endblock %}
+        </button>
+      </form>
+
+      <!-- Model Performance Metrics -->
+      {% if perf %}
+      <div class="mt-4 pt-3 border-top" style="border-color: var(--border-glass) !important;">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="small fw-semibold text-white"><i class="fa-solid fa-brain me-1 text-purple"></i> {{ perf.model_type }}</span>
+          <span class="text-secondary" style="font-size:11px;">Split: {{ perf.train_size }} / {{ perf.test_size }}</span>
+        </div>
+        <div class="metric-grid">
+          {% if perf.task_type == 'classification' %}
+          <div class="metric-box"><div class="m-label">Accuracy</div><div class="m-val">{{ "%.1f"|format(perf.metrics.accuracy * 100) }}%</div></div>
+          <div class="metric-box"><div class="m-label">Precision</div><div class="m-val">{{ "%.3f"|format(perf.metrics.precision) }}</div></div>
+          <div class="metric-box"><div class="m-label">Recall</div><div class="m-val">{{ "%.3f"|format(perf.metrics.recall) }}</div></div>
+          <div class="metric-box"><div class="m-label">F1 Score</div><div class="m-val">{{ "%.3f"|format(perf.metrics.f1) }}</div></div>
+          {% else %}
+          <div class="metric-box"><div class="m-label">R² Score</div><div class="m-val">{{ "%.3f"|format(perf.metrics.r2) }}</div></div>
+          <div class="metric-box"><div class="m-label">MAE</div><div class="m-val">{{ perf.metrics.mae }}</div></div>
+          <div class="metric-box"><div class="m-label">RMSE</div><div class="m-val">{{ perf.metrics.rmse }}</div></div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right: Result Display & Visualization -->
+  <div class="col-lg-7">
+    <div class="glass-card mb-4">
+      <div id="resultPanel" class="result-banner mb-4 d-none">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+          <div>
+            <div class="kpi-label mb-1">Latest Forecast Result</div>
+            <div class="d-flex align-items-baseline flex-wrap">
+              <span class="result-value" id="resultValue">—</span>
+              <span class="result-unit" id="resultUnit">{{ module.unit }}</span>
+            </div>
+            <div class="mt-2 d-flex align-items-center gap-2 flex-wrap" id="resultExtra"></div>
+          </div>
+          <div class="text-end">
+            <a id="downloadCsvBtn" href="#" class="btn-glass py-2 px-3 d-none" style="font-size:12.5px;">
+              <i class="fa-solid fa-download"></i> Download CSV
+            </a>
+            <div class="text-secondary mt-2" style="font-size:11px;">
+              <i class="fa-regular fa-clock me-1"></i><span id="resultTimestamp">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h5 fw-bold mb-0">{% block chart_title %}Historical vs Predicted Trend{% endblock %}</h2>
+        <span class="text-secondary small">Synthetic demo baseline</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="moduleChart"></canvas>
+      </div>
+      {% block extra_visual %}{% endblock %}
+    </div>
+
+    <!-- Recent Module Predictions -->
+    <div class="glass-card">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h3 class="h6 fw-bold mb-0">Recent {{ module.short_name }} Predictions</h3>
+        <a href="{{ url_for('history_page') }}?module={{ module.id }}" class="small">View All</a>
+      </div>
+      {% if recent_predictions %}
+      <div class="table-responsive">
+        <table class="table-dark-glass">
+          <thead>
+            <tr>
+              <th>Result</th>
+              <th>Timestamp</th>
+              <th>CSV</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in recent_predictions %}
+            <tr>
+              <td><span class="status-badge badge-info">{{ r.result_summary }}</span></td>
+              <td class="text-secondary">{{ r.created_at }}</td>
+              <td><a href="/api/history/{{ r.id }}/download" class="small"><i class="fa-solid fa-download"></i> Download</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-secondary small mb-0">No predictions saved for this module yet. Submit the form to generate your first forecast.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const initialHist = {{ hist_json | safe }};
+  const moduleUnit = {{ module.unit | tojson }};
+  {% block module_script %}{% endblock %}
+</script>
+{% endblock %}
+

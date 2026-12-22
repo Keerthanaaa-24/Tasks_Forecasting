@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Analytics & Reports — Smart City Forecasting{% endblock %}
+{% block topbar_title %}Model Performance Analytics & Reports{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Analytics & Model Reports</h1>
+    <p class="text-secondary small mb-0">Actual test-set evaluation metrics computed on chronological 80/20 splits (no fake accuracy).</p>
+  </div>
+  <a href="/api/history/export" class="btn-gradient"><i class="fa-solid fa-download"></i> Export All History</a>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3">Regression Model R² Score Comparison</h2>
+      <div class="chart-wrap">
+        <canvas id="r2Chart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="glass-card h-100">
+      <h2 class="h5 fw-bold mb-3">Predictions by Module</h2>
+      <div class="chart-wrap">
+        <canvas id="usageChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detailed Model Metrics Table -->
+<div class="glass-card">
+  <h2 class="h5 fw-bold mb-3">Evaluation Metrics Summary (All 10 Models)</h2>
+  <div class="table-responsive">
+    <table class="table-dark-glass">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Algorithm</th>
+          <th>Split (Train/Test)</th>
+          <th>Key Metrics</th>
+          <th>Rows</th>
+          <th>Last Trained</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in module_list %}
+        {% set p = perfs.get(m.id) %}
+        {% set d = ds_info.get(m.id) %}
+        <tr>
+          <td>
+            <a href="{{ m.route }}" class="fw-semibold text-white">{{ m.number }}. {{ m.short_name }}</a>
+            <div class="text-secondary" style="font-size:11px;">{{ m.difficulty }}</div>
+          </td>
+          <td>{{ p.model_type if p else 'N/A' }}</td>
+          <td>{{ p.train_size if p else 0 }} / {{ p.test_size if p else 0 }}</td>
+          <td>
+            {% if p %}
+              {% if p.task_type == 'classification' %}
+                <span class="status-badge badge-success me-1">Acc: {{ "%.1f"|format(p.metrics.accuracy * 100) }}%</span>
+                <span class="status-badge badge-info">F1: {{ "%.3f"|format(p.metrics.f1) }}</span>
+              {% else %}
+                <span class="status-badge badge-info me-1">R²: {{ "%.4f"|format(p.metrics.r2) }}</span>
+                <span class="text-secondary small">MAE: {{ p.metrics.mae }} · RMSE: {{ p.metrics.rmse }}</span>
+              {% endif %}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>{{ d.row_count if d else 0 }}</td>
+          <td class="text-secondary text-nowrap">{{ p.trained_at if p else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const perfsData = {{ perfs_json | safe }};
+  const countsData = {{ counts_json | safe }};
+  const namesMap = {
+    {% for m in module_list %}
+    "{{ m.id }}": "{{ m.short_name }}",
+    {% endfor %}
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const r2Labels = [];
+    const r2Values = [];
+    Object.keys(perfsData).forEach(mid => {
+      const p = perfsData[mid];
+      if (p.task_type === 'regression') {
+        r2Labels.push(namesMap[mid] || mid);
+        r2Values.push(p.metrics.r2);
+      }
+    });
+    renderBarComparisonChart('r2Chart', r2Labels, r2Values, 'R² Score', null, '', 'score');
+
+    const uLabels = Object.keys(namesMap).map(mid => namesMap[mid]);
+    const uValues = Object.keys(namesMap).map(mid => countsData[mid] || 0);
+    renderBarComparisonChart('usageChart', uLabels, uValues, 'Predictions', null, '', 'count');
+  });
+</script>
+{% endblock %}
+

@@ -1,0 +1,74 @@
+{% extends "_module_base.html" %}
+{% block chart_title %}Risk Class Probabilities (Low / Medium / High){% endblock %}
+
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="rainfall">Current Rainfall (mm)</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="rainfall" name="rainfall" value="58.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="humidity">Humidity (%)</label>
+    <input type="number" step="0.1" min="0" max="100" class="form-control" id="humidity" name="humidity" value="88.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="drainage_capacity">Drainage Capacity (%)</label>
+    <input type="number" step="0.1" min="1" max="100" class="form-control" id="drainage_capacity" name="drainage_capacity" value="52.0" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="water_level">Water Level (m)</label>
+    <input type="number" step="0.05" min="0" max="20" class="form-control" id="water_level" name="water_level" value="2.8" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="previous_rainfall">Previous Rainfall (mm)</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="previous_rainfall" name="previous_rainfall" value="34.0" required>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_visual %}
+<div class="mt-3 p-3 rounded" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);">
+  <div class="small text-secondary mb-2">Experimental Risk Indicator</div>
+  <div class="d-flex gap-2 flex-wrap" id="riskIndicator">
+    <span class="status-badge badge-success opacity-50" id="indLow"><i class="fa-solid fa-circle-check"></i> Low</span>
+    <span class="status-badge badge-warning opacity-50" id="indMedium"><i class="fa-solid fa-circle-exclamation"></i> Medium</span>
+    <span class="status-badge badge-danger opacity-50" id="indHigh"><i class="fa-solid fa-triangle-exclamation"></i> High</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  // Initial historical class distribution chart
+  const counts = { Low: 0, Medium: 0, High: 0 };
+  (initialHist.values || []).forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+  renderBarComparisonChart('moduleChart', Object.keys(counts), Object.values(counts), 'Recent Samples', null, '', 'days');
+
+  bindForecastForm({
+    moduleId: 'flood',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.risk_level;
+      document.getElementById('resultUnit').textContent = 'Risk Level';
+      document.getElementById('resultExtra').innerHTML =
+        `<span class="status-badge badge-${res.badge}">Experimental Flood Risk: ${escapeHtml(res.risk_level)}</span>`;
+
+      ['Low', 'Medium', 'High'].forEach(lvl => {
+        const el = document.getElementById(`ind${lvl}`);
+        if (el) {
+          el.classList.toggle('opacity-50', lvl !== res.risk_level);
+          el.style.transform = lvl === res.risk_level ? 'scale(1.06)' : 'scale(1)';
+        }
+      });
+
+      const c = data.chart;
+      renderBarComparisonChart('moduleChart', c.labels, c.values, 'Class Probability', null, '', '%');
+    }
+  });
+});
+{% endblock %}
+

@@ -1,0 +1,42 @@
+{% extends "_module_base.html" %}
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="day_type">Day Type</label>
+    <select class="form-select" id="day_type" name="day_type" required>
+      {% for dt in day_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="population">Population</label>
+    <input type="number" step="100" min="1000" max="50000000" class="form-control" id="population" name="population" value="1240000" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="previous_waste">Previous Waste Generation (tonnes)</label>
+    <input type="number" step="0.1" min="0" max="100000" class="form-control" id="previous_waste" name="previous_waste" value="790.0" required>
+  </div>
+</div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  renderLineForecastChart('moduleChart', initialHist.labels, initialHist.values, null, null, moduleUnit, '#fbbf24');
+  bindForecastForm({
+    moduleId: 'waste',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(2);
+      document.getElementById('resultUnit').textContent = res.unit;
+      document.getElementById('resultExtra').innerHTML =
+        `<span class="status-badge badge-warning">${res.kg_per_capita} kg / person / day</span>`;
+      const c = data.chart;
+      renderLineForecastChart('moduleChart', c.hist_labels, c.hist_values, c.pred_label, c.pred_value, res.unit, '#fbbf24');
+    }
+  });
+});
+{% endblock %}
+

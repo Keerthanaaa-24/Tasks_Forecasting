@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="skylineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#060b18" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="skylineGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#060b18" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="netLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.04"/>
+    </linearGradient>
+    <radialGradient id="nodeGlowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeGlowPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="microGrid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#6ea8fe" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle architectural coordinate grid -->
+  <rect width="1920" height="1080" fill="url(#microGrid)"/>
+
+  <!-- Minimal futuristic network constellation lines -->
+  <g stroke="url(#netLine)" stroke-width="1" fill="none">
+    <path d="M 180 260 L 420 190 L 690 280 L 960 170 L 1240 245 L 1520 155 L 1780 230"/>
+    <path d="M 420 190 L 540 420 L 690 280 L 840 440 L 960 170 L 1110 385 L 1240 245 L 1390 410 L 1520 155"/>
+    <path d="M 180 260 L 310 470 L 540 420"/>
+    <path d="M 1390 410 L 1660 390 L 1780 230"/>
+    <path d="M 840 440 L 1110 385" stroke-dasharray="4 6"/>
+    <path d="M 690 280 L 960 320 L 1240 245" stroke-dasharray="3 7"/>
+  </g>
+
+  <!-- Subtle glowing data nodes -->
+  <g>
+    <circle cx="420" cy="190" r="18" fill="url(#nodeGlowCyan)"/>
+    <circle cx="420" cy="190" r="2.6" fill="#22d3ee" fill-opacity="0.55"/>
+
+    <circle cx="690" cy="280" r="15" fill="url(#nodeGlowPurple)"/>
+    <circle cx="690" cy="280" r="2.2" fill="#a78bfa" fill-opacity="0.5"/>
+
+    <circle cx="960" cy="170" r="22" fill="url(#nodeGlowCyan)"/>
+    <circle cx="960" cy="170" r="2.8" fill="#22d3ee" fill-opacity="0.55"/>
+
+    <circle cx="1240" cy="245" r="18" fill="url(#nodeGlowPurple)"/>
+    <circle cx="1240" cy="245" r="2.4" fill="#a78bfa" fill-opacity="0.5"/>
+
+    <circle cx="1520" cy="155" r="20" fill="url(#nodeGlowCyan)"/>
+    <circle cx="1520" cy="155" r="2.5" fill="#22d3ee" fill-opacity="0.5"/>
+
+    <circle cx="1780" cy="230" r="14" fill="url(#nodeGlowPurple)"/>
+    <circle cx="1780" cy="230" r="2.2" fill="#a78bfa" fill-opacity="0.45"/>
+
+    <circle cx="540" cy="420" r="12" fill="url(#nodeGlowCyan)"/>
+    <circle cx="540" cy="420" r="2" fill="#60a5fa" fill-opacity="0.45"/>
+
+    <circle cx="1110" cy="385" r="14" fill="url(#nodeGlowCyan)"/>
+    <circle cx="1110" cy="385" r="2" fill="#22d3ee" fill-opacity="0.45"/>
+
+    <circle cx="1390" cy="410" r="14" fill="url(#nodeGlowPurple)"/>
+    <circle cx="1390" cy="410" r="2" fill="#a78bfa" fill-opacity="0.42"/>
+  </g>
+
+  <!-- Soft orbital sensor arcs -->
+  <g fill="none" stroke-width="1">
+    <ellipse cx="960" cy="1080" rx="860" ry="260" stroke="#22d3ee" stroke-opacity="0.06"/>
+    <ellipse cx="960" cy="1080" rx="640" ry="190" stroke="#8b5cf6" stroke-opacity="0.07" stroke-dasharray="6 10"/>
+  </g>
+
+  <!-- Distant Smart City skyline silhouette (soft purple tint) -->
+  <path d="M0,1080 L0,900 L48,900 L48,840 L92,840 L92,870 L145,870 L145,790 L195,790 L195,845 L250,845
+           L250,750 L315,750 L315,820 L380,820 L380,775 L430,775 L430,860 L495,860 L495,710 L565,710
+           L565,765 L620,765 L620,835 L685,835 L685,735 L735,735 L735,695 L790,695 L790,810 L850,810
+           L850,755 L920,755 L920,660 L965,660 L965,720 L1020,720 L1020,790 L1085,790 L1085,715
+           L1150,715 L1150,770 L1215,770 L1215,690 L1275,690 L1275,785 L1340,785 L1340,740
+           L1405,740 L1405,825 L1470,825 L1470,730 L1535,730 L1535,780 L1600,780 L1600,850
+           L1665,850 L1665,760 L1735,760 L1735,830 L1805,830 L1805,785 L1865,785 L1865,870
+           L1920,870 L1920,1080 Z"
+        fill="url(#skylineGradBack)"/>
+
+  <!-- Foreground Smart City skyline silhouette (crisp minimal cyan outline) -->
+  <path d="M0,1080 L0,955 L58,955 L58,915 L112,915 L112,940 L175,940 L175,865 L235,865 L235,910
+           L295,910 L295,825 L355,825 L355,885 L420,885 L420,840 L480,840 L480,925 L550,925
+           L550,795 L615,795 L615,860 L680,860 L680,905 L750,905 L750,810 L815,810 L815,875
+           L880,875 L880,765 L945,765 L945,830 L1015,830 L1015,895 L1080,895 L1080,805
+           L1145,805 L1145,865 L1215,865 L1215,775 L1280,775 L1280,845 L1345,845 L1345,890
+           L1410,890 L1410,815 L1475,815 L1475,870 L1545,870 L1545,915 L1615,915 L1615,835
+           L1685,835 L1685,895 L1755,895 L1755,855 L1825,855 L1825,925 L1920,925 L1920,1080 Z"
+        fill="url(#skylineGrad)" stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Subtle rooftop beacon accents -->
+  <g fill="#22d3ee" fill-opacity="0.35">
+    <rect x="580" y="772" width="1.5" height="23"/>
+    <circle cx="580.75" cy="771" r="2.2"/>
+    <rect x="912" y="738" width="1.5" height="27"/>
+    <circle cx="912.75" cy="737" r="2.5"/>
+    <rect x="1247" y="749" width="1.5" height="26"/>
+    <circle cx="1247.75" cy="748" r="2.2"/>
+  </g>
+
+  <!-- Minimal lower perspective horizon lines -->
+  <g stroke="url(#gridFade)" stroke-width="1">
+    <line x1="0" y1="980" x2="1920" y2="980"/>
+    <line x1="0" y1="1015" x2="1920" y2="1015"/>
+    <line x1="0" y1="1052" x2="1920" y2="1052"/>
+  </g>
+</svg>
+

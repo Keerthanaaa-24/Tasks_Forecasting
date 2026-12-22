@@ -1,0 +1,69 @@
+{% extends "_module_base.html" %}
+{% block chart_title %}Zone-wise Electricity Demand Comparison (MW){% endblock %}
+
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="day_type">Day Type</label>
+    <select class="form-select" id="day_type" name="day_type" required>
+      {% for dt in day_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="temperature">Temperature (°C)</label>
+    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="30.0" required>
+  </div>
+  <div class="col-12">
+    <div class="small text-secondary mb-1">Optional previous demand overrides (MW) per zone:</div>
+  </div>
+  {% for z in zones %}
+  <div class="col-6 col-sm-4">
+    <label class="form-label" for="previous_demand_{{ z|lower }}">{{ z }}</label>
+    <input type="number" step="0.1" min="1" max="20000" class="form-control" id="previous_demand_{{ z|lower }}" name="previous_demand_{{ z|lower }}" placeholder="Auto">
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_visual %}
+<div class="row g-2 mt-3" id="zoneCardsRow"></div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  const zoneNames = ['North', 'South', 'East', 'West', 'Central'];
+  const initAvgs = zoneNames.map(z => {
+    const arr = (initialHist.zones && initialHist.zones[z]) || [];
+    if (!arr.length) return 0;
+    return Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2));
+  });
+  renderBarComparisonChart('moduleChart', zoneNames, initAvgs, 'Recent Zone Avg', null, '', 'MW');
+
+  bindForecastForm({
+    moduleId: 'multi_zone',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(2);
+      document.getElementById('resultUnit').textContent = 'MW (All 5 Zones Total)';
+      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">5-Zone Simultaneous Forecast</span>`;
+      const c = data.chart;
+      renderBarComparisonChart('moduleChart', c.labels, c.predicted, 'Predicted', c.historical, '30-Day Avg', 'MW');
+
+      const row = document.getElementById('zoneCardsRow');
+      row.innerHTML = c.labels.map((z, idx) => `
+        <div class="col-6 col-md">
+          <div class="metric-box">
+            <div class="m-label">${z}</div>
+            <div class="m-val" style="font-size:15px;">${c.predicted[idx].toFixed(1)} MW</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  });
+});
+{% endblock %}
+

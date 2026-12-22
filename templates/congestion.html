@@ -1,0 +1,49 @@
+{% extends "_module_base.html" %}
+{% block module_form %}
+<div class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label" for="date">Date</label>
+    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="time_period">Time Period</label>
+    <select class="form-select" id="time_period" name="time_period" required>
+      {% for tp in time_periods %}<option value="{{ tp }}">{{ tp }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="vehicle_count">Vehicle Count</label>
+    <input type="number" step="1" min="0" max="50000" class="form-control" id="vehicle_count" name="vehicle_count" value="4800" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="road_capacity">Road Capacity</label>
+    <input type="number" step="1" min="100" max="50000" class="form-control" id="road_capacity" name="road_capacity" value="4500" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="weather">Weather Condition</label>
+    <select class="form-select" id="weather" name="weather" required>
+      {% for w in weather_options %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
+    </select>
+  </div>
+</div>
+{% endblock %}
+
+{% block module_script %}
+document.addEventListener('DOMContentLoaded', () => {
+  renderLineForecastChart('moduleChart', initialHist.labels, initialHist.values, null, null, moduleUnit, '#f59e0b');
+  bindForecastForm({
+    moduleId: 'congestion',
+    onSuccess: (data) => {
+      const res = data.prediction.result;
+      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(1);
+      document.getElementById('resultUnit').textContent = res.unit;
+      document.getElementById('resultExtra').innerHTML =
+        `<span class="status-badge badge-${res.badge}">${escapeHtml(res.level)} Congestion</span>
+         <span class="small text-secondary">Volume/Capacity Ratio: ${res.vc_ratio}</span>`;
+      const c = data.chart;
+      renderLineForecastChart('moduleChart', c.hist_labels, c.hist_values, c.pred_label, c.pred_value, res.unit, '#f59e0b');
+    }
+  });
+});
+{% endblock %}
+
