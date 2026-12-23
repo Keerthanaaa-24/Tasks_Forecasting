@@ -4,12 +4,16 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DATASETS_DIR = BASE_DIR / "datasets"
+RAW_DATASETS_DIR = DATASETS_DIR / "raw"
+PROCESSED_DATASETS_DIR = DATASETS_DIR / "processed"
+METADATA_DIR = DATASETS_DIR / "metadata"
+DATASET_SOURCES_CSV = METADATA_DIR / "dataset_sources.csv"
 MODELS_DIR = BASE_DIR / "models"
 DATABASE_PATH = BASE_DIR / "database" / "smart_city.db"
 STATIC_DIR = BASE_DIR / "static"
 TEMPLATES_DIR = BASE_DIR / "templates"
 
-for directory in (DATASETS_DIR, MODELS_DIR, DATABASE_PATH.parent):
+for directory in (DATASETS_DIR, RAW_DATASETS_DIR, PROCESSED_DATASETS_DIR, METADATA_DIR, MODELS_DIR, DATABASE_PATH.parent):
     directory.mkdir(parents=True, exist_ok=True)
 
 
@@ -22,10 +26,12 @@ class Config:
     JSON_SORT_KEYS = False
 
 
-ZONES = ["North", "South", "East", "West", "Central"]
+# Real India POSOCO / Grid-India electrical grid regions
+ZONES = ["North", "South", "East", "West", "North-East"]
+BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"]
 WEATHER_OPTIONS = ["Clear", "Cloudy", "Rain", "Storm", "Fog"]
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-DAY_TYPES = ["Weekday", "Weekend", "Holiday"]
+DAY_TYPES = ["Weekday", "Weekend"]
 TIME_PERIODS = ["Morning Peak", "Midday", "Evening Peak", "Night"]
 
 MODULES = {
@@ -44,8 +50,8 @@ MODULES = {
         "target_col": "traffic_volume",
         "icon": "fa-car-side",
         "accent": "cyan",
-        "description": "Predict hourly urban vehicle volume using date, day of week, weather, temperature, and historical volume.",
-        "required_columns": ["date", "day", "weather", "temperature", "previous_volume", "traffic_volume"],
+        "description": "Predict hourly I-94 westbound vehicle count using MnDOT historical traffic, weather, temperature, and previous volume.",
+        "required_columns": ["date", "time", "day", "weather", "temperature", "previous_volume", "traffic_volume"],
         "date_col": "date",
     },
     "water": {
@@ -63,8 +69,9 @@ MODULES = {
         "target_col": "water_consumption",
         "icon": "fa-droplet",
         "accent": "blue",
-        "description": "Predict daily municipal water demand in million litres per day (MLD) from temperature, population, and prior demand.",
-        "required_columns": ["date", "temperature", "population", "previous_consumption", "water_consumption"],
+        "description": "Forecast municipal water consumption in MLD using real NYC DEP annual records (converted from MGD; limited 64-year sample).",
+        "disclaimer": "Source data (NYC DEP) is published annually (64 records, 1961–2024). Sample size is limited for ML generalization.",
+        "required_columns": ["date", "year", "population", "previous_consumption", "water_consumption"],
         "date_col": "date",
     },
     "electricity": {
@@ -78,11 +85,11 @@ MODULES = {
         "template": "electricity.html",
         "dataset_file": "electricity_demand.csv",
         "model_file": "electricity_model.joblib",
-        "unit": "MW",
+        "unit": "MU",
         "target_col": "electricity_demand",
         "icon": "fa-bolt",
         "accent": "purple",
-        "description": "Forecast total city power load in megawatts (MW) using date, ambient temperature, day type, and previous demand.",
+        "description": "Forecast daily Delhi electricity consumption in Million Units (MU) using POSOCO/Grid-India data aligned with NASA POWER temperature.",
         "required_columns": ["date", "temperature", "previous_demand", "day_type", "electricity_demand"],
         "date_col": "date",
     },
@@ -97,12 +104,12 @@ MODULES = {
         "template": "air_quality.html",
         "dataset_file": "air_quality.csv",
         "model_file": "air_quality_model.joblib",
-        "unit": "AQI",
+        "unit": "US AQI",
         "target_col": "aqi",
         "icon": "fa-wind",
         "accent": "emerald",
-        "description": "Predict the Air Quality Index (AQI) and health category from PM2.5, PM10, temperature, humidity, and prior AQI.",
-        "required_columns": ["date", "pm25", "pm10", "temperature", "humidity", "previous_aqi", "aqi"],
+        "description": "Predict daily New Delhi US AQI from real CAMS/Open-Meteo PM2.5, PM10, NO2, SO2, CO, O3, temperature, humidity, and prior AQI.",
+        "required_columns": ["date", "pm25", "pm10", "no2", "so2", "co", "o3", "temperature", "humidity", "previous_aqi", "aqi"],
         "date_col": "date",
     },
     "rainfall": {
@@ -116,11 +123,11 @@ MODULES = {
         "template": "rainfall.html",
         "dataset_file": "rainfall.csv",
         "model_file": "rainfall_model.joblib",
-        "unit": "mm",
+        "unit": "mm/day",
         "target_col": "rainfall",
         "icon": "fa-cloud-rain",
         "accent": "cyan",
-        "description": "Estimate daily precipitation in millimetres (mm) from seasonal date features, humidity, temperature, and prior rainfall.",
+        "description": "Estimate daily precipitation (mm/day) in New Delhi using NASA POWER / MERRA-2 historical observations (2018–2024).",
         "required_columns": ["date", "humidity", "temperature", "previous_rainfall", "rainfall"],
         "date_col": "date",
     },
@@ -135,32 +142,32 @@ MODULES = {
         "template": "waste.html",
         "dataset_file": "waste_generation.csv",
         "model_file": "waste_model.joblib",
-        "unit": "tonnes",
+        "unit": "tons/month",
         "target_col": "waste_generation",
         "icon": "fa-recycle",
         "accent": "amber",
-        "description": "Forecast daily municipal solid waste output in tonnes based on population, day type, and prior waste volume.",
-        "required_columns": ["date", "population", "day_type", "previous_waste", "waste_generation"],
+        "description": "Forecast monthly borough solid waste tonnage (refuse + paper + MGP) using real NYC Department of Sanitation (DSNY) records.",
+        "required_columns": ["date", "location", "refuse_tons", "paper_tons", "mgp_tons", "previous_waste", "waste_generation"],
         "date_col": "date",
     },
     "flood": {
         "id": "flood",
         "number": 7,
-        "name": "Urban Flood Forecasting",
-        "short_name": "Flood Risk",
+        "name": "Urban Flood / Reservoir Forecasting",
+        "short_name": "Flood / Storage",
         "difficulty": "Hard",
-        "task_type": "classification",
+        "task_type": "regression",
         "route": "/modules/flood",
         "template": "flood.html",
         "dataset_file": "urban_flood.csv",
         "model_file": "flood_model.joblib",
-        "unit": "Risk Level",
-        "target_col": "flood_risk",
+        "unit": "mcft",
+        "target_col": "water_level_mcft",
         "icon": "fa-water",
         "accent": "rose",
-        "description": "Experimental classification of urban flood risk (Low, Medium, High) from rainfall, humidity, drainage capacity, and water level.",
-        "disclaimer": "Experimental prediction for demonstration only — NOT an operational flood-warning or emergency service.",
-        "required_columns": ["date", "rainfall", "humidity", "drainage_capacity", "water_level", "previous_rainfall", "flood_risk"],
+        "description": "Forecast total storage (mcft) across Chennai's 4 major reservoirs using real CMWSSB daily rainfall and storage records (2011–2019).",
+        "disclaimer": "Official Low/Medium/High flood-event labels are NOT present in the source dataset, so this module does NOT invent flood labels. It forecasts real historical reservoir storage (mcft) from rainfall observations and is NOT an operational flood-warning service.",
+        "required_columns": ["date", "rainfall", "previous_rainfall", "rolling_7d_rainfall", "previous_storage", "water_level_mcft"],
         "date_col": "date",
     },
     "congestion": {
@@ -178,8 +185,9 @@ MODULES = {
         "target_col": "congestion_index",
         "icon": "fa-traffic-light",
         "accent": "amber",
-        "description": "Predict traffic congestion index (0–100) and severity band (Low, Medium, High) from vehicle count, road capacity, time, and weather.",
-        "required_columns": ["date", "vehicle_count", "road_capacity", "time_period", "weather", "congestion_index"],
+        "description": "Predict traffic congestion index (0–100) from real MnDOT I-94 hourly vehicle counts normalized by nominal 4-lane freeway capacity (7,200 veh/hr).",
+        "disclaimer": "Vehicle counts are real MnDOT observations; congestion_index is derived using the Highway Capacity Manual nominal 4-lane capacity assumption (7,200 veh/hr).",
+        "required_columns": ["date", "time", "vehicle_count", "road_capacity", "time_period", "weather", "congestion_index"],
         "date_col": "date",
     },
     "multi_zone": {
@@ -193,11 +201,11 @@ MODULES = {
         "template": "multi_zone.html",
         "dataset_file": "multi_zone_electricity.csv",
         "model_file": "multi_zone_model.joblib",
-        "unit": "MW",
+        "unit": "MU",
         "target_col": "zone_demand",
         "icon": "fa-city",
         "accent": "purple",
-        "description": "Forecast electricity demand independently across North, South, East, West, and Central city zones with comparative analytics.",
+        "description": "Forecast daily electricity consumption (MU) across India's 5 real POSOCO grid regions (North, South, East, West, North-East).",
         "required_columns": ["date", "zone", "temperature", "day_type", "previous_demand", "zone_demand"],
         "date_col": "date",
     },
@@ -212,15 +220,14 @@ MODULES = {
         "template": "pollution.html",
         "dataset_file": "urban_air_pollution.csv",
         "model_file": "pollution_model.joblib",
-        "unit": "Pollution Index",
+        "unit": "US AQI",
         "target_col": "pollution_index",
         "icon": "fa-smog",
         "accent": "rose",
-        "description": "Forecast urban pollution index and multi-step trend from PM2.5, PM10, vehicle density, industrial activity, and weather.",
-        "required_columns": ["date", "pm25", "pm10", "vehicle_density", "industrial_activity", "weather", "pollution_index"],
+        "description": "Forecast short-term New Delhi pollution index (US AQI) trends using 3-hourly CAMS/Open-Meteo PM2.5, PM10, NO2, SO2, CO, and O3 series.",
+        "required_columns": ["date", "time", "pm25", "pm10", "no2", "so2", "co", "o3", "previous_aqi", "pollution_index"],
         "date_col": "date",
     },
 }
 
 MODULE_ORDER = list(MODULES.keys())
-

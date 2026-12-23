@@ -16,6 +16,7 @@ from flask import (
 )
 
 from config import (
+    BOROUGHS,
     Config,
     DAY_NAMES,
     DAY_TYPES,
@@ -37,12 +38,12 @@ from database.db import (
 )
 from services.data_service import (
     get_dataset_path,
+    get_dataset_sources,
     get_historical_series,
     preview_dataset,
     save_uploaded_dataset,
     sync_all_datasets_metadata,
 )
-from services.dataset_generator import generate_all_datasets
 from services.model_training import (
     ensure_all_models_loaded,
     train_all_models,
@@ -55,11 +56,10 @@ def create_app() -> Flask:
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Bootstrap database, synthetic demo datasets, and saved Joblib models
+    # Bootstrap database, authentic dataset metadata, and saved Joblib models
     with app.app_context():
         init_db()
-        generate_all_datasets(force=False)
-        sync_all_datasets_metadata()
+        sync_all_datasets_metadata(force=True)
         ensure_all_models_loaded()
 
     @app.context_processor
@@ -68,10 +68,12 @@ def create_app() -> Flask:
             "modules_map": MODULES,
             "module_list": [MODULES[m] for m in MODULE_ORDER],
             "zones": ZONES,
+            "boroughs": BOROUGHS,
             "weather_options": WEATHER_OPTIONS,
             "day_names": DAY_NAMES,
             "day_types": DAY_TYPES,
             "time_periods": TIME_PERIODS,
+            "dataset_sources": get_dataset_sources(),
             "today_str": datetime.now().strftime("%Y-%m-%d"),
             "current_year": datetime.now().year,
         }
@@ -143,6 +145,7 @@ def create_app() -> Flask:
             module=cfg,
             perf=perf,
             ds_info=ds_info,
+            source=get_dataset_sources().get(module_id, {}),
             hist=hist,
             hist_json=json.dumps(hist),
             recent_predictions=recent,
@@ -152,11 +155,13 @@ def create_app() -> Flask:
     def datasets_page():
         ds_info = get_all_dataset_info()
         perfs = get_all_model_performance()
+        sources = get_dataset_sources()
         return render_template(
             "datasets.html",
             active_page="datasets",
             ds_info=ds_info,
             perfs=perfs,
+            sources=sources,
         )
 
     @app.route("/history")
