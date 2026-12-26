@@ -31,62 +31,65 @@ def get_model_path(module_id: str) -> Path:
     return Path(MODELS_DIR) / MODULES[module_id]["model_file"]
 
 
-def _add_date_features(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    if "date" in df.columns:
-        dt = pd.to_datetime(df["date"], errors="coerce")
-        df["month"] = dt.dt.month
-        df["day_of_week"] = dt.dt.dayofweek
-        df["day_of_year"] = dt.dt.dayofyear
-        df["is_weekend"] = (dt.dt.dayofweek >= 5).astype(int)
+def _add_time_features(df: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    if "date" in d.columns:
+        dt = pd.to_datetime(d["date"], errors="coerce")
+        d["month"] = dt.dt.month.fillna(6).astype(int)
+        d["day_of_week"] = dt.dt.dayofweek.fillna(2).astype(int)
+        d["day_of_year"] = dt.dt.dayofyear.fillna(180).astype(int)
+        d["is_weekend"] = (dt.dt.dayofweek >= 5).astype(int)
     else:
-        df["month"] = 6
-        df["day_of_week"] = 2
-        df["day_of_year"] = 180
-        df["is_weekend"] = 0
-    return df
+        d["month"] = 6
+        d["day_of_week"] = 2
+        d["day_of_year"] = 180
+        d["is_weekend"] = 0
+
+    if "time" in d.columns:
+        hr = pd.to_datetime(d["time"].astype(str), format="%H:%M", errors="coerce").dt.hour
+        d["hour"] = hr.fillna(12).astype(int)
+    else:
+        d["hour"] = 12
+    return d
 
 
 def build_features(module_id: str, df: pd.DataFrame) -> Tuple[pd.DataFrame, List[str], List[str]]:
-    """Engineer features per module. Returns (X_df, numeric_cols, categorical_cols)."""
-    d = _add_date_features(df)
+    """Engineer features per module from authentic dataset schemas."""
+    d = _add_time_features(df)
 
     if module_id == "traffic":
-        num = ["temperature", "previous_volume", "month", "day_of_week", "day_of_year", "is_weekend"]
+        num = ["temperature", "previous_volume", "hour", "month", "day_of_week", "is_weekend"]
         cat = ["day", "weather"]
     elif module_id == "water":
-        num = ["temperature", "population", "previous_consumption", "month", "day_of_week", "day_of_year"]
+        num = ["year", "population", "previous_consumption"]
         cat = []
     elif module_id == "electricity":
         num = ["temperature", "previous_demand", "month", "day_of_week", "day_of_year", "is_weekend"]
         cat = ["day_type"]
     elif module_id == "air_quality":
         d["pm_ratio"] = d["pm25"] / np.maximum(d["pm10"], 1.0)
-        num = ["pm25", "pm10", "temperature", "humidity", "previous_aqi", "pm_ratio", "month", "day_of_year"]
+        num = ["pm25", "pm10", "no2", "so2", "co", "o3", "temperature", "humidity", "previous_aqi", "pm_ratio", "month"]
         cat = []
     elif module_id == "rainfall":
         num = ["humidity", "temperature", "previous_rainfall", "month", "day_of_year"]
         cat = []
     elif module_id == "waste":
-        num = ["population", "previous_waste", "month", "day_of_week", "is_weekend"]
-        cat = ["day_type"]
+        num = ["refuse_tons", "paper_tons", "mgp_tons", "previous_waste", "month"]
+        cat = ["location"]
     elif module_id == "flood":
-        d["rain_total"] = d["rainfall"] + d["previous_rainfall"]
-        d["drainage_deficit"] = np.maximum(0, d["rainfall"] - d["drainage_capacity"])
-        num = ["rainfall", "humidity", "drainage_capacity", "water_level", "previous_rainfall", "rain_total", "drainage_deficit", "month"]
+        num = ["rainfall", "previous_rainfall", "rolling_7d_rainfall", "previous_storage", "month", "day_of_year"]
         cat = []
     elif module_id == "congestion":
         d["volume_capacity_ratio"] = d["vehicle_count"] / np.maximum(d["road_capacity"], 1.0)
-        num = ["vehicle_count", "road_capacity", "volume_capacity_ratio", "month", "day_of_week"]
+        num = ["vehicle_count", "road_capacity", "volume_capacity_ratio", "hour", "month", "day_of_week"]
         cat = ["time_period", "weather"]
     elif module_id == "multi_zone":
         num = ["temperature", "previous_demand", "month", "day_of_week", "day_of_year", "is_weekend"]
         cat = ["zone", "day_type"]
     elif module_id == "pollution":
-        d["emission_load"] = d["vehicle_density"] + d["industrial_activity"]
         d["pm_ratio"] = d["pm25"] / np.maximum(d["pm10"], 1.0)
-        num = ["pm25", "pm10", "vehicle_density", "industrial_activity", "emission_load", "pm_ratio", "month", "day_of_year"]
-        cat = ["weather"]
+        num = ["pm25", "pm10", "no2", "so2", "co", "o3", "previous_aqi", "pm_ratio", "hour", "month"]
+        cat = []
     else:
         raise ValueError(f"Unsupported module '{module_id}'.")
 
@@ -99,26 +102,24 @@ def _clean_dataframe(module_id: str, df: pd.DataFrame) -> pd.DataFrame:
     required = cfg["required_columns"]
     d = df.copy()
 
-    # Keep only rows with valid dates if date column exists
     if "date" in d.columns:
         d["date"] = pd.to_datetime(d["date"], errors="coerce")
         d = d.dropna(subset=["date"]).sort_values("date").reset_index(drop=True)
 
-    # Drop rows missing the target
     d = d.dropna(subset=[target]).reset_index(drop=True)
 
-    # Impute missing numeric/categorical feature values cleanly
+    cat_cols_known = {"day", "weather", "day_type", "time_period", "zone", "location"}
     for col in required:
-        if col in ("date", target):
+        if col in ("date", "time", target):
             continue
-        if col in ("day", "weather", "day_type", "time_period", "zone"):
+        if col in cat_cols_known:
             mode_val = d[col].mode()
             fill_val = mode_val.iloc[0] if len(mode_val) > 0 else "Unknown"
             d[col] = d[col].fillna(fill_val).astype(str).str.strip()
         else:
             d[col] = pd.to_numeric(d[col], errors="coerce")
-            median_val = d[col].median()
-            d[col] = d[col].fillna(0.0 if pd.isna(median_val) else median_val)
+            # Do NOT blindly fill missing values with zero; drop rows missing real measurements
+            d = d.dropna(subset=[col])
 
     if cfg["task_type"] == "regression":
         d[target] = pd.to_numeric(d[target], errors="coerce")
@@ -126,7 +127,7 @@ def _clean_dataframe(module_id: str, df: pd.DataFrame) -> pd.DataFrame:
     else:
         d[target] = d[target].astype(str).str.strip()
 
-    return d
+    return d.reset_index(drop=True)
 
 
 def train_module(module_id: str) -> Dict[str, Any]:
@@ -226,7 +227,7 @@ def train_module(module_id: str) -> Dict[str, Any]:
         test_size=int(len(X_test)),
         feature_names=num_cols + cat_cols,
     )
-    sync_dataset_metadata(module_id, is_synthetic=True if module_id in MODULES else False)
+    sync_dataset_metadata(module_id, is_synthetic=False)
 
     return {
         "module_id": module_id,
@@ -240,7 +241,6 @@ def train_module(module_id: str) -> Dict[str, Any]:
 
 
 def load_model(module_id: str) -> Dict[str, Any]:
-    """Load model bundle from cache or Joblib file on disk."""
     if module_id in _MODEL_CACHE:
         return _MODEL_CACHE[module_id]
     path = get_model_path(module_id)
@@ -253,7 +253,6 @@ def load_model(module_id: str) -> Dict[str, Any]:
 
 
 def ensure_all_models_loaded() -> Dict[str, str]:
-    """Load existing models on startup, training any that are missing."""
     statuses = {}
     for module_id in MODULES:
         path = get_model_path(module_id)
@@ -267,6 +266,4 @@ def ensure_all_models_loaded() -> Dict[str, str]:
 
 
 def train_all_models() -> List[Dict[str, Any]]:
-    """Retrain all 10 models from their current datasets."""
     return [train_module(mid) for mid in MODULES]
-
