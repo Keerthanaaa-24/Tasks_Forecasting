@@ -1,33 +1,43 @@
 {% extends "_module_base.html" %}
-{% block chart_title %}Historical Pollution Index & 5-Day Projected Trend{% endblock %}
+{% block chart_title %}Historical US AQI & Short-Term 3-Hourly Trend{% endblock %}
 
 {% block module_form %}
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2024-12-31" required>
   </div>
   <div class="col-md-6">
-    <label class="form-label" for="weather">Weather Condition</label>
-    <select class="form-select" id="weather" name="weather" required>
-      {% for w in weather_options %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
-    </select>
+    <label class="form-label" for="time">Time (HH:MM)</label>
+    <input type="time" class="form-control" id="time" name="time" value="12:00" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="pm25">PM2.5 (µg/m³)</label>
-    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="72.0" required>
+    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="115.0" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="pm10">PM10 (µg/m³)</label>
-    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="128.0" required>
+    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="175.0" required>
   </div>
-  <div class="col-md-6">
-    <label class="form-label" for="vehicle_density">Vehicle Density (0–100)</label>
-    <input type="number" step="0.1" min="0" max="100" class="form-control" id="vehicle_density" name="vehicle_density" value="68.0" required>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="no2">NO₂</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="no2" name="no2" value="44.0">
   </div>
-  <div class="col-md-6">
-    <label class="form-label" for="industrial_activity">Industrial Activity (0–100)</label>
-    <input type="number" step="0.1" min="0" max="100" class="form-control" id="industrial_activity" name="industrial_activity" value="60.0" required>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="so2">SO₂</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="so2" name="so2" value="15.0">
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="co">CO</label>
+    <input type="number" step="1" min="0" max="20000" class="form-control" id="co" name="co" value="980">
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="o3">O₃</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="o3" name="o3" value="62.0">
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="previous_aqi">Previous 3-Hour US AQI</label>
+    <input type="number" step="0.1" min="0" max="600" class="form-control" id="previous_aqi" name="previous_aqi" value="192.0">
   </div>
 </div>
 {% endblock %}
@@ -42,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('resultValue').textContent = res.predicted_value.toFixed(1);
       document.getElementById('resultUnit').textContent = res.unit;
       document.getElementById('resultExtra').innerHTML =
-        `<span class="status-badge badge-${res.badge}">${escapeHtml(res.level)} Pollution</span>`;
+        `<span class="status-badge badge-${res.badge}">${escapeHtml(res.level)}</span>`;
 
       const c = data.chart;
       const canvas = document.getElementById('moduleChart');
@@ -60,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
           labels: allLabels,
           datasets: [
             {
-              label: 'Historical Index',
+              label: 'Historical US AQI',
               data: histData,
               borderColor: '#f43f5e',
               backgroundColor: 'rgba(244, 63, 94, 0.14)',
@@ -69,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
               pointRadius: 2,
             },
             {
-              label: 'Predicted + 5-Day Trend',
+              label: 'Predicted + 12h Trend',
               data: trendData,
               borderColor: '#22d3ee',
               borderDash: [6, 4],
@@ -94,4 +104,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 {% endblock %}
-

@@ -3,7 +3,11 @@
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2018-09-30" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="time">Time (HH:MM)</label>
+    <input type="time" class="form-control" id="time" name="time" value="09:00" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="day">Day of Week</label>
@@ -19,12 +23,11 @@
   </div>
   <div class="col-md-6">
     <label class="form-label" for="temperature">Temperature (°C)</label>
-    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="24.5" required>
+    <input type="number" step="0.1" min="-35" max="55" class="form-control" id="temperature" name="temperature" value="14.5" required>
   </div>
-  <div class="col-12">
-    <label class="form-label" for="previous_volume">Previous Traffic Volume (vehicles/hr)</label>
-    <input type="number" step="1" min="0" max="50000" class="form-control" id="previous_volume" name="previous_volume" value="4450" required>
-    <div class="form-text">Recent observed traffic count in vehicles per hour.</div>
+  <div class="col-md-6">
+    <label class="form-label" for="previous_volume">Previous Volume (veh/hr)</label>
+    <input type="number" step="1" min="0" max="20000" class="form-control" id="previous_volume" name="previous_volume" value="3850" required>
   </div>
 </div>
 {% endblock %}
@@ -38,11 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = data.prediction.result;
       document.getElementById('resultValue').textContent = res.predicted_value.toLocaleString();
       document.getElementById('resultUnit').textContent = res.unit;
-      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">Predicted Vehicle Flow</span>`;
+      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">Predicted Hourly I-94 Volume</span>`;
       const c = data.chart;
       renderLineForecastChart('moduleChart', c.hist_labels, c.hist_values, c.pred_label, c.pred_value, res.unit, '#22d3ee');
     }
   });
 });
 {% endblock %}
-
