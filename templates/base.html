@@ -68,8 +68,8 @@
         <div class="topbar-title">{% block topbar_title %}Smart City Prediction & Forecasting System{% endblock %}</div>
       </div>
       <div class="topbar-right">
-        <span class="synthetic-pill d-none d-md-inline-flex" title="Bundled CSV files are synthetic demonstration datasets for ML evaluation.">
-          <i class="fa-solid fa-flask"></i> Synthetic Demo Data
+        <span class="synthetic-pill d-none d-md-inline-flex" style="background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7;" title="Models are trained on verified public historical CSV datasets documented in datasets/metadata/dataset_sources.csv.">
+          <i class="fa-solid fa-database"></i> Real Historical Data
         </span>
         <a href="{{ url_for('datasets_page') }}" class="btn-glass py-2 px-3" style="font-size: 12.5px;">
           <i class="fa-solid fa-upload"></i><span class="d-none d-sm-inline">Manage Data</span>
@@ -83,7 +83,7 @@
 
     <footer class="app-footer">
       <span>© {{ current_year }} Smart City Prediction & Forecasting System • 10 Integrated ML Modules</span>
-      <span>Default datasets are synthetic demonstration data — not real city forecasts.</span>
+      <span>Historical datasets sourced from public repositories (see Dataset Management for full provenance).</span>
     </footer>
   </div>
 </div>

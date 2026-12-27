@@ -3,7 +3,11 @@
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2018-09-30" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="time">Time (HH:MM)</label>
+    <input type="time" class="form-control" id="time" name="time" value="17:00" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="time_period">Time Period</label>
@@ -12,18 +16,18 @@
     </select>
   </div>
   <div class="col-md-6">
-    <label class="form-label" for="vehicle_count">Vehicle Count</label>
-    <input type="number" step="1" min="0" max="50000" class="form-control" id="vehicle_count" name="vehicle_count" value="4800" required>
-  </div>
-  <div class="col-md-6">
-    <label class="form-label" for="road_capacity">Road Capacity</label>
-    <input type="number" step="1" min="100" max="50000" class="form-control" id="road_capacity" name="road_capacity" value="4500" required>
-  </div>
-  <div class="col-12">
     <label class="form-label" for="weather">Weather Condition</label>
     <select class="form-select" id="weather" name="weather" required>
       {% for w in weather_options %}<option value="{{ w }}">{{ w }}</option>{% endfor %}
     </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="vehicle_count">Vehicle Count (veh/hr)</label>
+    <input type="number" step="1" min="0" max="20000" class="form-control" id="vehicle_count" name="vehicle_count" value="5400" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="road_capacity">Road Capacity (veh/hr)</label>
+    <input type="number" step="1" min="100" max="30000" class="form-control" id="road_capacity" name="road_capacity" value="7200" required>
   </div>
 </div>
 {% endblock %}
@@ -46,4 +50,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 {% endblock %}
-

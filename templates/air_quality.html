@@ -3,27 +3,43 @@
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2024-12-31" required>
   </div>
   <div class="col-md-6">
-    <label class="form-label" for="previous_aqi">Previous AQI</label>
-    <input type="number" step="0.1" min="0" max="500" class="form-control" id="previous_aqi" name="previous_aqi" value="108" required>
+    <label class="form-label" for="previous_aqi">Previous US AQI</label>
+    <input type="number" step="0.1" min="0" max="600" class="form-control" id="previous_aqi" name="previous_aqi" value="185" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="pm25">PM2.5 (µg/m³)</label>
-    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="62.4" required>
+    <input type="number" step="0.1" min="0" max="1000" class="form-control" id="pm25" name="pm25" value="110.0" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="pm10">PM10 (µg/m³)</label>
-    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="112.0" required>
+    <input type="number" step="0.1" min="0" max="1500" class="form-control" id="pm10" name="pm10" value="165.0" required>
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="no2">NO₂</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="no2" name="no2" value="42.0">
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="so2">SO₂</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="so2" name="so2" value="14.0">
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="co">CO</label>
+    <input type="number" step="1" min="0" max="20000" class="form-control" id="co" name="co" value="950">
+  </div>
+  <div class="col-md-3 col-6">
+    <label class="form-label" for="o3">O₃</label>
+    <input type="number" step="0.1" min="0" max="500" class="form-control" id="o3" name="o3" value="65.0">
   </div>
   <div class="col-md-6">
     <label class="form-label" for="temperature">Temperature (°C)</label>
-    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="25.0" required>
+    <input type="number" step="0.1" min="-10" max="55" class="form-control" id="temperature" name="temperature" value="14.0" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="humidity">Humidity (%)</label>
-    <input type="number" step="0.1" min="0" max="100" class="form-control" id="humidity" name="humidity" value="58" required>
+    <input type="number" step="0.1" min="0" max="100" class="form-control" id="humidity" name="humidity" value="72" required>
   </div>
 </div>
 {% endblock %}
@@ -46,4 +62,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 {% endblock %}
-
