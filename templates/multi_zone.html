@@ -1,11 +1,11 @@
 {% extends "_module_base.html" %}
-{% block chart_title %}Zone-wise Electricity Demand Comparison (MW){% endblock %}
+{% block chart_title %}India Grid-Region Electricity Demand Comparison (MU){% endblock %}
 
 {% block module_form %}
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2020-12-06" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="day_type">Day Type</label>
@@ -14,16 +14,17 @@
     </select>
   </div>
   <div class="col-12">
-    <label class="form-label" for="temperature">Temperature (°C)</label>
-    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="30.0" required>
+    <label class="form-label" for="temperature">Delhi Reference Temperature (°C)</label>
+    <input type="number" step="0.1" min="-10" max="55" class="form-control" id="temperature" name="temperature" value="18.5" required>
   </div>
   <div class="col-12">
-    <div class="small text-secondary mb-1">Optional previous demand overrides (MW) per zone:</div>
+    <div class="small text-secondary mb-1">Optional previous demand overrides (MU) per real Grid-India region:</div>
   </div>
   {% for z in zones %}
+  {% set zkey = z|lower|replace('-', '_') %}
   <div class="col-6 col-sm-4">
-    <label class="form-label" for="previous_demand_{{ z|lower }}">{{ z }}</label>
-    <input type="number" step="0.1" min="1" max="20000" class="form-control" id="previous_demand_{{ z|lower }}" name="previous_demand_{{ z|lower }}" placeholder="Auto">
+    <label class="form-label" for="previous_demand_{{ zkey }}">{{ z }}</label>
+    <input type="number" step="0.1" min="1" max="5000" class="form-control" id="previous_demand_{{ zkey }}" name="previous_demand_{{ zkey }}" placeholder="Auto">
   </div>
   {% endfor %}
 </div>
@@ -35,30 +36,30 @@
 
 {% block module_script %}
 document.addEventListener('DOMContentLoaded', () => {
-  const zoneNames = ['North', 'South', 'East', 'West', 'Central'];
+  const zoneNames = {{ zones | tojson }};
   const initAvgs = zoneNames.map(z => {
     const arr = (initialHist.zones && initialHist.zones[z]) || [];
     if (!arr.length) return 0;
     return Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2));
   });
-  renderBarComparisonChart('moduleChart', zoneNames, initAvgs, 'Recent Zone Avg', null, '', 'MW');
+  renderBarComparisonChart('moduleChart', zoneNames, initAvgs, 'Recent Region Avg', null, '', 'MU');
 
   bindForecastForm({
     moduleId: 'multi_zone',
     onSuccess: (data) => {
       const res = data.prediction.result;
-      document.getElementById('resultValue').textContent = res.predicted_value.toFixed(2);
-      document.getElementById('resultUnit').textContent = 'MW (All 5 Zones Total)';
-      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">5-Zone Simultaneous Forecast</span>`;
+      document.getElementById('resultValue').textContent = res.predicted_value.toLocaleString(undefined, {minimumFractionDigits: 2});
+      document.getElementById('resultUnit').textContent = 'MU (All 5 Grid Regions)';
+      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">POSOCO / Grid-India Regions</span>`;
       const c = data.chart;
-      renderBarComparisonChart('moduleChart', c.labels, c.predicted, 'Predicted', c.historical, '30-Day Avg', 'MW');
+      renderBarComparisonChart('moduleChart', c.labels, c.predicted, 'Predicted', c.historical, '30-Day Avg', 'MU');
 
       const row = document.getElementById('zoneCardsRow');
       row.innerHTML = c.labels.map((z, idx) => `
         <div class="col-6 col-md">
           <div class="metric-box">
             <div class="m-label">${z}</div>
-            <div class="m-val" style="font-size:15px;">${c.predicted[idx].toFixed(1)} MW</div>
+            <div class="m-val" style="font-size:15px;">${c.predicted[idx].toFixed(1)} MU</div>
           </div>
         </div>
       `).join('');
@@ -66,4 +67,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 {% endblock %}
-

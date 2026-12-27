@@ -6,7 +6,7 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
   <div>
     <h1 class="h3 fw-bold mb-1">Dataset Management</h1>
-    <p class="text-secondary small mb-0">Inspect CSV files, validate columns, upload replacement datasets, and retrain Random Forest models.</p>
+    <p class="text-secondary small mb-0">Inspect authentic historical CSV datasets, trace original sources, validate columns, upload replacements, and retrain models. <em>(All data below is historical CSV — not a live real-time stream.)</em></p>
   </div>
   <button id="retrainAllBtn" class="btn-gradient">
     <i class="fa-solid fa-arrows-rotate"></i> Retrain All 10 Models
@@ -77,7 +77,15 @@
                 {% if d and d.is_synthetic %}
                   <span class="status-badge badge-warning" style="font-size:10px;">Synthetic</span>
                 {% else %}
-                  <span class="status-badge badge-info" style="font-size:10px;">Uploaded</span>
+                  <span class="status-badge badge-success" style="font-size:10px;">Real CSV</span>
+                {% endif %}
+                {% if sources and sources.get(m.id) %}
+                  <div class="text-secondary mt-1" style="font-size:10px;">
+                    {{ sources[m.id].Start_Date }} → {{ sources[m.id].End_Date }}
+                    {% if sources[m.id].Source_URL %}
+                      · <a href="{{ sources[m.id].Source_URL }}" target="_blank" rel="noopener">Source</a>
+                    {% endif %}
+                  </div>
                 {% endif %}
               </td>
               <td class="text-nowrap">

@@ -3,7 +3,7 @@
 <div class="row g-3">
   <div class="col-md-6">
     <label class="form-label" for="date">Date</label>
-    <input type="date" class="form-control" id="date" name="date" value="{{ today_str }}" required>
+    <input type="date" class="form-control" id="date" name="date" value="2020-12-06" required>
   </div>
   <div class="col-md-6">
     <label class="form-label" for="day_type">Day Type</label>
@@ -13,11 +13,12 @@
   </div>
   <div class="col-md-6">
     <label class="form-label" for="temperature">Temperature (°C)</label>
-    <input type="number" step="0.1" min="-20" max="55" class="form-control" id="temperature" name="temperature" value="31.0" required>
+    <input type="number" step="0.1" min="-10" max="55" class="form-control" id="temperature" name="temperature" value="18.5" required>
   </div>
   <div class="col-md-6">
-    <label class="form-label" for="previous_demand">Previous Demand (MW)</label>
-    <input type="number" step="0.1" min="1" max="50000" class="form-control" id="previous_demand" name="previous_demand" value="845.0" required>
+    <label class="form-label" for="previous_demand">Previous Demand (MU)</label>
+    <input type="number" step="0.1" min="1" max="2000" class="form-control" id="previous_demand" name="previous_demand" value="72.5" required>
+    <div class="form-text">Daily Delhi energy met in Million Units (MU).</div>
   </div>
 </div>
 {% endblock %}
@@ -31,11 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = data.prediction.result;
       document.getElementById('resultValue').textContent = res.predicted_value.toFixed(2);
       document.getElementById('resultUnit').textContent = res.unit;
-      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">Citywide Power Load Forecast</span>`;
+      document.getElementById('resultExtra').innerHTML = `<span class="status-badge badge-info">Delhi Daily Energy Met (POSOCO)</span>`;
       const c = data.chart;
       renderLineForecastChart('moduleChart', c.hist_labels, c.hist_values, c.pred_label, c.pred_value, res.unit, '#a78bfa');
     }
   });
 });
 {% endblock %}
-
